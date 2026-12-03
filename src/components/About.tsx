@@ -40,7 +40,7 @@ export function About() {
             Full-stack developer building for the web
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600 dark:text-slate-300">
-            A little about what I build, how I work, and the experience I bring to a team.
+            I focus on building thoughtful, responsive web applications, from the user interface through the backend.
           </p>
         </div>
 
@@ -54,7 +54,7 @@ export function About() {
               </div>
 
               <p className="animate-[fade-in_700ms_ease-out] text-lg leading-8 text-slate-600 motion-reduce:animate-none sm:text-xl sm:leading-9 dark:text-slate-300">
-                I&apos;m a <strong className="font-bold text-slate-950 dark:text-white">Full-Stack Web Developer</strong> focused on building modern, responsive applications. I enjoy taking an idea from a thoughtful interface to a working product with dependable backend features.
+                I&apos;m a <strong className="font-bold text-slate-950 dark:text-white">Full-Stack Web Developer</strong> with a few months of professional experience at Sherpur IT Center (Sep–Nov 2026). I build useful, responsive web applications with polished React and Next.js interfaces, practical APIs, and dependable server-side features.
               </p>
 
               <ul className="mt-5 flex flex-wrap gap-2" aria-label="Professional specialties">
