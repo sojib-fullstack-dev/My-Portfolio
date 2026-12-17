@@ -29,7 +29,7 @@ There is currently no test script or test framework configured. Add a test runne
 - `src/app/page.tsx` is the `/` route. It is currently a minimal scaffold, so verify whether placeholder content should be preserved before adding portfolio sections.
 - Reusable application components belong under `src/components/`; the large `src/components/ui/` tree contains generated UI primitives.
 - `src/hooks/` contains shared React hooks and `src/lib/` contains shared utilities, including the Shiki-based syntax highlighter.
-- Static files served directly by Next are under `public/`. Portfolio source assets also exist under `src/assect/` (the directory spelling is `assect`, not `assets`).
+- Static files served directly by Next, including portfolio images and the resume PDF, are under `public/assets/`.
 
 ## UI and styling conventions
 

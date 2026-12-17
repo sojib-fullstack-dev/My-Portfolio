@@ -27,7 +27,7 @@ Single-page personal portfolio: Next.js 16 (App Router) + React 19 + Tailwind v4
 ## Quirks
 
 - `next.config.ts`: React Compiler is on (`reactCompiler: true`); Tailwind v4 loads via the `@tailwindcss/turbopack` loader rule on `*.css`. There is **no** `tailwind.config.*` — theme tokens live in `src/app/globals.css` (`@theme inline` + CSS variables).
-- Two public asset directories: `public/assets/` and the misspelled `public/assect/` (holds the resume PDF `Samiul_Hasan_Sojib_Resume_v2.pdf` and some images). Both are referenced by URL in `Navbar.tsx` / `Hero.tsx` / `Projects.tsx`. Never "fix" the typo without updating every reference.
+- Static images and the resume PDF are kept together in `public/assets/`; reference them with `/assets/...` URLs.
 - Dark mode: initial theme is applied by an inline script in `src/app/layout.tsx` (reads `localStorage.theme`, toggles `dark` on `<html>`); toggled in `Navbar.tsx` the same way. Keep the two in sync if you touch theme logic.
 - `tsconfig.tsbuildinfo`, `next-env.d.ts`, `.next/` are gitignored build artifacts — don't commit or "clean up" them.
 - `README.md` is stale (describes only the navbar); trust the code above.

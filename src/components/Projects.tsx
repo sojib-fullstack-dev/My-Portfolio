@@ -16,6 +16,39 @@ interface Project {
 }
 
 const projects: Project[] = [
+  {
+    name: "ParcelPro",
+    description:
+      "ParcelPro is a full-stack courier management platform for Bangladesh, connecting customers, merchants, and branch operators with parcel booking, verified tracking, transparent delivery pricing, and accountable cash-on-delivery settlement.",
+    tech: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Better Auth",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Mongoose",
+      "JWT",
+      "REST API",
+      "SSLCOMMERZ Payment Gateway",
+
+    ],
+    github: "https://github.com/sojib-fullstack-dev/Parcel-Pro-Full-Stack",
+    live: "https://parcelpro-courier.vercel.app/",
+    imageName: "parcelpro.jpeg",
+    features: [
+      "Book parcels and follow branch-verified tracking checkpoints from pickup through delivery.",
+      "Route shipments through origin and destination branches across Bangladesh.",
+      "Estimate transparent intra-city and inter-district delivery fees by parcel weight.",
+      "Record verified cash-on-delivery collection with the delivery handoff.",
+    ],
+    improvements: [
+      "Add automated SMS and email notifications for booking and tracking milestones.",
+      "Add merchant analytics and bulk parcel booking tools.",
+    ],
+  },
 {
   name: "PizzaHut",
   description:
