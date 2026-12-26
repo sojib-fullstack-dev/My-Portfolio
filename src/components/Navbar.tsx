@@ -128,7 +128,7 @@ export function Navbar() {
             Let&apos;s Talk
           </a>
           <a
-            href="/assets/Samiul_Hasan_Sojib_Resume_v8.pdf"
+            href="/assets/Samiul_Hasan_Sojib_Resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/70 px-4 py-2 text-sm font-semibold text-emerald-800 backdrop-blur-md transition-colors hover:border-emerald-400 hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:border-emerald-800/80 dark:bg-slate-900/70 dark:text-emerald-300 dark:hover:border-emerald-600 dark:hover:bg-emerald-950/40"
@@ -208,7 +208,7 @@ export function Navbar() {
                 Let&apos;s Talk
               </a>
               <a
-                href="/assets/Samiul_Hasan_Sojib_Resume_v8.pdf"
+                href="/assets/Samiul_Hasan_Sojib_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={closeMenu}

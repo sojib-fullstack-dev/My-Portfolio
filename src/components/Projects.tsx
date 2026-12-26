@@ -17,6 +17,39 @@ interface Project {
 
 const projects: Project[] = [
   {
+    name: "HathBodol",
+    description:
+      "HathBodol is a full-stack, role-based marketplace for buying and selling pre-owned goods. Buyers can discover and compare listings, save favorites, place and track orders, and review sellers. Verified sellers manage their listings and sales, while admins oversee users, seller applications, listings, payments, and marketplace activity. A Gemini-powered shopping assistant helps shoppers find products using natural language.",
+    tech: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Shadcn/ui",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Mongoose",
+      "Better Auth",
+      "JWT",
+      "SSLCommerz",
+      "Google Gemini",
+    ],
+    github: "https://github.com/sojib-fullstack-dev/HathBodol-Client",
+    live: "https://hathbodol.vercel.app/",
+    imageName: "hathbodol.png",
+    features: [
+      "Role-based Buyer, Seller, and Admin dashboards with seller verification and listing moderation.",
+      "Search, filter, sort, and paginate listings; buyers can wishlist products, place orders, and track delivery.",
+      "Online payment integration, order and refund management, seller sales information, and buyer reviews.",
+      "Gemini-powered assistant recommends matching products from real listings and answers marketplace questions.",
+    ],
+    improvements: [
+      "Add saved searches and alerts for newly listed products matching a buyer's filters.",
+      "Expand marketplace analytics with trends for listing engagement and sales.",
+    ],
+  },
+  {
     name: "ParcelPro",
     description:
       "ParcelPro is a full-stack courier management platform for Bangladesh, connecting customers, merchants, and branch operators with parcel booking, verified tracking, transparent delivery pricing, and accountable cash-on-delivery settlement.",
@@ -246,7 +279,7 @@ function ProjectPreview({ project }: { project: Project }) {
       <div
         role="img"
         aria-label={`${project.name} project preview placeholder using ${project.tech.join(", ")}`}
-        className="relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 px-6 text-center"
+        className="relative flex aspect-[18/10] items-center justify-center overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 px-6 text-center"
       >
         <div className="absolute -right-16 -top-16 size-44 rounded-full bg-emerald-400/10 blur-3xl" />
         <div className="absolute -bottom-20 -left-16 size-48 rounded-full bg-sky-400/10 blur-3xl" />
@@ -262,7 +295,7 @@ function ProjectPreview({ project }: { project: Project }) {
   }
 
   return (
-    <div className="relative aspect-[16/10] overflow-hidden bg-slate-100 dark:bg-slate-800">
+    <div className="relative aspect-[18/10] overflow-hidden bg-slate-100 dark:bg-slate-800">
       <Image
         src={`/assets/${project.imageName}`}
         alt={`${project.name} project screenshot`}
@@ -278,6 +311,8 @@ function ProjectPreview({ project }: { project: Project }) {
 export function Projects() {
   const [showMore, setShowMore] = React.useState(false)
   const [selectedProject, setSelectedProject] = React.useState<Project | null>(null)
+  const [expandedDescriptions, setExpandedDescriptions] = React.useState<string[]>([])
+  const [expandedTechStacks, setExpandedTechStacks] = React.useState<string[]>([])
 
   React.useEffect(() => {
     if (!selectedProject) return
@@ -316,7 +351,7 @@ export function Projects() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div id="projects-grid" className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {visibleProjects.map((project) => (
             <article
               key={project.name}
@@ -324,21 +359,59 @@ export function Projects() {
             >
               <ProjectPreview project={project} />
 
-              <div className="flex h-full flex-col p-5 sm:p-6">
+              <div className="flex h-full flex-col p-5 sm:px-6 sm:py-5">
                 <h3 className="text-xl font-bold text-slate-950 dark:text-white">{project.name}</h3>
-                <p className="mt-3 min-h-12 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setExpandedDescriptions((current) =>
+                      current.includes(project.name)
+                        ? current.filter((name) => name !== project.name)
+                        : [...current, project.name],
+                    )
+                  }
+                  aria-expanded={expandedDescriptions.includes(project.name)}
+                  className={`mt-3 min-h-10 w-full cursor-pointer text-left text-sm leading-6 text-slate-600 dark:text-slate-300 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 ${
+                    expandedDescriptions.includes(project.name) ? "" : "line-clamp-3"
+                  }`}
+                >
                   {project.description}
-                </p>
+                </button>
 
                 <ul className="mt-4 flex flex-wrap gap-2" aria-label={`${project.name} technologies`}>
-                  {project.tech.map((tech) => (
+                  {project.tech
+                    .slice(
+                      0,
+                      expandedTechStacks.includes(project.name) ? project.tech.length : 3,
+                    )
+                    .map((tech) => (
                     <li key={tech} className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
                       {tech}
                     </li>
                   ))}
+                  {project.tech.length > 3 && (
+                    <li className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setExpandedTechStacks((current) =>
+                            current.includes(project.name)
+                              ? current.filter((name) => name !== project.name)
+                              : [...current, project.name],
+                          )
+                        }
+                        aria-expanded={expandedTechStacks.includes(project.name)}
+                        className="cursor-pointer focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
+                      >
+                        {expandedTechStacks.includes(project.name)
+                          ? "Show less"
+                          : `+${project.tech.length - 3} more`}
+                      </button>
+                    </li>
+                  )}
                 </ul>
 
-                <div className="mt-auto grid grid-cols-2 gap-2 pt-6">
+                <div className="mt-auto grid grid-cols-2 gap-2 pt-5">
                   <a
                     href={project.live}
                     target="_blank"
@@ -370,19 +443,18 @@ export function Projects() {
           ))}
         </div>
 
-        {!showMore && (
-          <div className="mt-10 text-center">
-            <button
-              type="button"
-              onClick={() => setShowMore(true)}
-              className="glass inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-bold text-slate-800 transition-all hover:-translate-y-0.5 hover:border-emerald-400 hover:text-emerald-700 dark:text-slate-200 dark:hover:border-emerald-500 dark:hover:text-emerald-400"
-              aria-expanded={showMore}
-            >
-              Show More
-              <ChevronDown className="size-4" aria-hidden="true" />
-            </button>
-          </div>
-        )}
+        <div className="mt-8 text-center">
+          <button
+            type="button"
+            onClick={() => setShowMore((current) => !current)}
+            className="glass inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-bold text-slate-800 transition-all hover:-translate-y-0.5 hover:border-emerald-400 hover:text-emerald-700 dark:text-slate-200 dark:hover:border-emerald-500 dark:hover:text-emerald-400"
+            aria-expanded={showMore}
+            aria-controls="projects-grid"
+          >
+            {showMore ? "Show Less" : "View All Projects"}
+            <ChevronDown className={`size-4 transition-transform ${showMore ? "rotate-180" : ""}`} aria-hidden="true" />
+          </button>
+        </div>
       </div>
 
       {selectedProject && (
