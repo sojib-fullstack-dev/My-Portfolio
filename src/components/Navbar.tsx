@@ -14,7 +14,7 @@ export function Navbar() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <a href="#home" className="flex min-h-11 items-center gap-2 py-1 text-lg font-black uppercase tracking-tight text-black" aria-label="Go to home section">
           <span className="inline-flex size-9 overflow-hidden rounded-full border-2 border-black">
-            <Image src="/assets/profile.png" alt="Samiul Hasan Sojib" width={36} height={36} priority className="size-full object-cover" />
+            <Image src="/assets/profile.jpg" alt="Samiul Hasan Sojib" width={36} height={36} priority className="size-full object-cover" />
           </span>
           Sojib<span className="text-[#ff5a1f]">.dev</span>
         </a>

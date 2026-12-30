@@ -106,7 +106,7 @@ export function Hero() {
             Samiul
             <span className="flex items-center gap-4">Hasan
               <span className="relative hidden h-14 w-28 overflow-hidden rounded-full border-2 border-black sm:block">
-                <Image src="/assets/profile.png" alt="" fill sizes="112px" className="object-cover" />
+                <Image src="/assets/profile.jpg" alt="" fill sizes="112px" className="object-cover" />
               </span>
             </span>
             <span className="font-serif-display font-normal normal-case italic text-[#ff5a1f]">Sojib</span>
@@ -139,7 +139,7 @@ export function Hero() {
         </div>
         <div className="relative mx-auto w-[86%] max-w-[420px]">
           <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] border-2 border-black shadow-[12px_12px_0_#ff5a1f]">
-            <Image src="/assets/profile.png" alt="Samiul Hasan Sojib" fill priority sizes="(max-width:1024px) 90vw, 420px" className="object-cover object-center" />
+            <Image src="/assets/profile.jpg" alt="Samiul Hasan Sojib" fill priority sizes="(max-width:1024px) 90vw, 420px" className="object-cover object-center" />
           </div>
           <div aria-hidden="true" className="absolute -left-8 top-6 flex size-28 items-center justify-center rounded-full bg-[#ff5a1f] text-white shadow-[5px_5px_0_#000]">
             <svg viewBox="0 0 100 100" className="animate-spin-slow absolute inset-0 size-full">
