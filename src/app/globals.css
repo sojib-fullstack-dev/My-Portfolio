@@ -917,3 +917,68 @@ nav.links a:hover{transform:translateY(-2px)}
   .hero-name{margin-top:0}
   .hero-grid .portrait{margin-top:0}
 }
+
+/* ============ navbar face logo + hero portrait design/motion ============ */
+.logo .mark{width:44px;height:44px}
+.logo .mark img{object-position:center center}
+
+/* gradient glow behind arch portrait */
+.portrait-glow{
+  position:absolute;z-index:0;inset:-6% -8% auto -8%;aspect-ratio:1;
+  background:
+    radial-gradient(circle at 22% 30%,rgba(37,99,235,.38),transparent 62%),
+    radial-gradient(circle at 80% 22%,rgba(124,58,237,.38),transparent 62%),
+    radial-gradient(circle at 55% 85%,rgba(147,197,253,.30),transparent 65%);
+  filter:blur(34px);pointer-events:none;
+  animation:glow-pulse 7s ease-in-out infinite alternate;
+}
+@keyframes glow-pulse{from{opacity:.65;transform:scale(.97)}to{opacity:1;transform:scale(1.04)}}
+
+/* subtle 3D tilt (vars set from Hero mouse handlers) + slow portrait zoom */
+.portrait{perspective:1100px}
+.portrait-frame{
+  transform:rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
+  transition:transform .45s cubic-bezier(.2,.7,.3,1);
+  will-change:transform;overflow:hidden;
+}
+.portrait-frame img{animation:portrait-zoom 14s ease-in-out infinite alternate}
+.portrait:hover .portrait-frame img{transform:none}
+@keyframes portrait-zoom{from{transform:scale(1)}to{transform:scale(1.06)}}
+
+/* floating tech chips around portrait */
+.float-chip{
+  position:absolute;z-index:4;pointer-events:none;
+  font-family:var(--mono);font-size:.78rem;font-weight:700;letter-spacing:.04em;
+  background:var(--paper);color:var(--ink);
+  border:2px solid var(--ink);padding:7px 12px;
+  box-shadow:4px 4px 0 var(--accent);
+  animation:chip-float 5.5s ease-in-out infinite;
+}
+.chip-react{left:-26px;top:16%;box-shadow:4px 4px 0 var(--accent)}
+.chip-next{right:-20px;top:46%;box-shadow:4px 4px 0 var(--accent-2);animation-delay:-1.8s}
+.chip-node{left:-18px;bottom:14%;box-shadow:4px 4px 0 var(--accent-2);animation-delay:-3.4s}
+@keyframes chip-float{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-11px) rotate(1.5deg)}}
+html.dark .float-chip{background:#141b36;color:#fff;border-color:#fff}
+
+/* rotating badge: gradient disc + dashed orbit ring spinning the other way */
+.orbit-badge .disc{fill:url(#orbitGrad)}
+.orbit-badge .spin{animation-duration:18s}
+.orbit-badge .orbit-ring{
+  fill:none;stroke:var(--accent-2);stroke-width:2;stroke-dasharray:5 7;
+  transform-origin:64px 64px;animation:orbit-rev 26s linear infinite;
+}
+@keyframes orbit-rev{to{transform:rotate(-360deg)}}
+
+@media (max-width:980px){
+  .chip-react{left:-6px}
+  .chip-next{right:-4px}
+  .chip-node{left:-4px}
+}
+@media (max-width:560px){
+  .float-chip{font-size:.68rem;padding:5px 9px}
+  .chip-next{top:42%}
+}
+@media (prefers-reduced-motion:reduce){
+  .portrait-glow,.portrait-frame img,.float-chip,.orbit-badge .orbit-ring{animation:none}
+  .portrait-frame{transform:none;transition:none}
+}
