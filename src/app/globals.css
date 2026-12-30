@@ -1177,33 +1177,30 @@ html.dark .preloader{
   position:relative;isolation:isolate;overflow:hidden;
   display:flex;align-items:center;gap:12px;
   width:min(100%,420px);margin-top:18px;padding:10px 12px;
-  color:var(--ink);border:2px solid transparent;
-  background:
-    linear-gradient(120deg,rgba(219,234,254,.92),rgba(237,233,254,.94)) padding-box,
-    var(--accent-gradient) border-box;
-  box-shadow:6px 6px 0 rgba(59,130,246,.28),0 0 0 0 rgba(139,92,246,.35);
-  animation:problem-profile-pulse 2.8s ease-in-out infinite;
+  color:var(--ink);border:2px solid var(--ink);
+  background:linear-gradient(120deg,#ffffff 0%,#f6f9ff 55%,#faf8ff 100%);
+  box-shadow:5px 5px 0 var(--accent-tint-purple);
   transition:transform .25s cubic-bezier(.2,.7,.3,1),box-shadow .25s;
 }
 .problem-profile::after{
   content:"";position:absolute;z-index:-1;inset:-40% auto -40% -35%;width:34%;
-  background:linear-gradient(100deg,transparent,rgba(255,255,255,.72),transparent);
+  background:linear-gradient(100deg,transparent,rgba(147,197,253,.28),transparent);
   transform:skewX(-18deg);animation:problem-profile-shine 1.2s ease-in-out infinite;
 }
 .problem-profile:hover,.problem-profile:focus-visible{
   transform:translate(-2px,-2px);
-  box-shadow:9px 9px 0 rgba(139,92,246,.32),0 14px 34px rgba(59,130,246,.2);
+  box-shadow:7px 7px 0 var(--accent-tint-blue);
 }
 .problem-profile:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
 .problem-profile-icon{
   display:grid;place-items:center;flex:none;width:52px;height:52px;
-  color:#fff;background:var(--accent-gradient);border:2px solid var(--ink);
-  box-shadow:4px 4px 0 rgba(17,17,17,.9);
+  color:var(--accent-dark);background:#fff;border:2px solid var(--ink);
+  box-shadow:3px 3px 0 var(--accent-tint-blue);
 }
 .problem-profile-icon svg{width:21px;height:21px}
 .problem-profile-copy{display:flex;flex-direction:column;min-width:0;line-height:1.25}
 .problem-profile-copy small{
-  color:var(--accent-dark);font-size:.62rem;font-weight:800;
+  color:var(--muted);font-size:.62rem;font-weight:800;
   letter-spacing:.14em;text-transform:uppercase;
 }
 .problem-profile-copy strong{
@@ -1213,26 +1210,24 @@ html.dark .preloader{
 .problem-profile-copy>span{margin-top:2px;color:var(--muted);font-size:.9rem;font-weight:600}
 .problem-profile-arrow{
   display:grid;place-items:center;flex:none;width:30px;height:30px;margin-left:auto;
-  color:var(--accent-dark);border:2px solid currentColor;border-radius:50%;
+  color:var(--ink);border:2px solid var(--ink);border-radius:50%;background:#fff;
   transition:transform .25s cubic-bezier(.2,.7,.3,1),background .25s,color .25s;
 }
 .problem-profile-arrow svg{width:15px;height:15px}
 .problem-profile:hover .problem-profile-arrow{
-  color:#fff;background:var(--accent-gradient);transform:translate(2px,-2px) rotate(8deg);
+  color:var(--accent-dark);background:var(--accent-tint-blue);transform:translate(2px,-2px) rotate(8deg);
 }
 html.dark .problem-profile{
-  background:
-    linear-gradient(120deg,rgba(23,37,84,.96),rgba(49,32,96,.96)) padding-box,
-    linear-gradient(120deg,#60a5fa,#a78bfa) border-box;
-  box-shadow:6px 6px 0 rgba(96,165,250,.24),0 0 0 0 rgba(167,139,250,.3);
+  background:linear-gradient(120deg,#101730 0%,#121b3a 55%,#171737 100%);
+  border-color:var(--line-dark);
+  box-shadow:5px 5px 0 #263154;
 }
-html.dark .problem-profile-copy small,html.dark .problem-profile-arrow{color:#a5b4fc}
+html.dark .problem-profile:hover,html.dark .problem-profile:focus-visible{box-shadow:7px 7px 0 #2b3a6b}
+html.dark .problem-profile-copy small{color:#a7b0c8}
+html.dark .problem-profile-arrow{color:var(--ink);border-color:var(--line-dark);background:#101730}
+html.dark .problem-profile:hover .problem-profile-arrow{color:#93c5fd;background:#16224d}
 html.dark .problem-profile-copy>span{color:#c3cdea}
-html.dark .problem-profile-icon{border-color:#f4f6ff;box-shadow:4px 4px 0 rgba(0,0,0,.65)}
-@keyframes problem-profile-pulse{
-  0%,100%{box-shadow:6px 6px 0 rgba(59,130,246,.28),0 0 0 0 rgba(139,92,246,.28)}
-  50%{box-shadow:6px 6px 0 rgba(139,92,246,.34),0 0 0 7px rgba(139,92,246,0)}
-}
+html.dark .problem-profile-icon{color:#93c5fd;background:#101730;border-color:var(--line-dark);box-shadow:3px 3px 0 #263154}
 @keyframes problem-profile-shine{
   0%{left:-35%}60%,100%{left:112%}
 }
@@ -1244,7 +1239,7 @@ html.dark .problem-profile-icon{border-color:#f4f6ff;box-shadow:4px 4px 0 rgba(0
   .problem-profile-arrow{width:28px;height:28px}
 }
 @media (prefers-reduced-motion:reduce){
-  .problem-profile,.problem-profile::after{animation:none}
+  .problem-profile::after{animation:none}
 }
 
 /* ============ hero CTA buttons: icon + shine animation ============ */
@@ -1255,6 +1250,12 @@ html.dark .problem-profile-icon{border-color:#f4f6ff;box-shadow:4px 4px 0 rgba(0
   transform:skewX(-18deg);pointer-events:none;
 }
 .hero-cta .btn:hover::after{animation:hero-btn-shine .75s ease}
+/* Download Resume: soft shine sweeps on its own every 2.5s */
+.hero-cta .btn-resume::after{
+  background:linear-gradient(105deg,transparent,rgba(147,197,253,.38),rgba(196,181,253,.38),transparent);
+  animation:hero-resume-shine 2.5s ease-in-out infinite;
+}
+.hero-cta .btn-resume:hover::after{animation:hero-resume-shine 2.5s ease-in-out infinite}
 .hero-cta .btn:hover{transform:translate(-3px,-3px)}
 .hero-cta .btn-solid:hover{box-shadow:7px 7px 0 var(--ink)}
 .hero-cta .btn-outline:hover{box-shadow:7px 7px 0 var(--accent-2)}
@@ -1265,10 +1266,12 @@ html.dark .problem-profile-icon{border-color:#f4f6ff;box-shadow:4px 4px 0 rgba(0
 .hero-cta .btn-projects:hover .btn-icon-arrow{animation:hero-arrow-slide .65s cubic-bezier(.2,.7,.3,1) infinite alternate}
 .hero-cta .btn-resume:hover .btn-icon-download{animation:hero-download-bounce .6s cubic-bezier(.2,.7,.3,1) infinite alternate}
 @keyframes hero-btn-shine{from{left:-45%}to{left:115%}}
+@keyframes hero-resume-shine{0%{left:-45%}34%,100%{left:115%}}
 @keyframes hero-arrow-slide{from{transform:translateX(0)}to{transform:translateX(5px)}}
 @keyframes hero-download-bounce{from{transform:translateY(-1px)}to{transform:translateY(3px)}}
 @media (prefers-reduced-motion:reduce){
   .hero-cta .btn:hover::after,
+  .hero-cta .btn-resume::after,
   .hero-cta .btn-projects:hover .btn-icon-arrow,
   .hero-cta .btn-resume:hover .btn-icon-download{animation:none}
   .hero-cta .btn:hover{transform:none}
