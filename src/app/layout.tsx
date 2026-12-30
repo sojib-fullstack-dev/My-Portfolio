@@ -46,9 +46,9 @@ export const metadata: Metadata = {
       'Portfolio of Samiul Hasan Sojib, a full-stack web developer building responsive MERN and Next.js applications and data-driven lead generation solutions.',
     images: [
       {
-        url: '/assets/sharing.jpeg',
-        width: 1424,
-        height: 752,
+        url: '/assets/og-image.png',
+        width: 1200,
+        height: 630,
         alt: 'Samiul Hasan Sojib — Full-Stack Web Developer',
       },
     ],
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
     title: 'Samiul Hasan Sojib | Full-Stack Web Developer',
     description:
       'Portfolio of Samiul Hasan Sojib, a full-stack web developer building responsive MERN and Next.js applications.',
-    images: ['/assets/sharing.jpeg'],
+    images: ['/assets/og-image.png'],
     creator: '@sojib_fullstack',
   },
   robots: {
