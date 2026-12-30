@@ -32,6 +32,22 @@ export function Hero() {
     timer = window.setTimeout(tick, 2100)
     return () => window.clearTimeout(timer)
   }, [])
+  const portraitRef = React.useRef<HTMLElement>(null)
+  const onPortraitMove = (e: React.MouseEvent) => {
+    const el = portraitRef.current
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    const r = el.getBoundingClientRect()
+    const x = (e.clientX - r.left) / r.width - 0.5
+    const y = (e.clientY - r.top) / r.height - 0.5
+    el.style.setProperty("--tilt-x", `${(-y * 5).toFixed(2)}deg`)
+    el.style.setProperty("--tilt-y", `${(x * 6).toFixed(2)}deg`)
+  }
+  const onPortraitLeave = () => {
+    const el = portraitRef.current
+    if (!el) return
+    el.style.setProperty("--tilt-x", "0deg")
+    el.style.setProperty("--tilt-y", "0deg")
+  }
   const [typed, setTyped] = React.useState(phrases[0])
   React.useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
@@ -94,14 +110,25 @@ export function Hero() {
               ))}
             </div>
           </div>
-          <figure className="portrait reveal in">
+          <figure className="portrait reveal in" ref={portraitRef} onMouseMove={onPortraitMove} onMouseLeave={onPortraitLeave}>
+            <div className="portrait-glow" aria-hidden="true"></div>
             <div className="portrait-frame">
               <Image src="/assets/profile.jpg" alt="Portrait of Samiul Hasan Sojib" width={1080} height={1080} priority />
             </div>
+            <span className="float-chip chip-react" aria-hidden="true">React</span>
+            <span className="float-chip chip-next" aria-hidden="true">Next.js</span>
+            <span className="float-chip chip-node" aria-hidden="true">Node.js</span>
             <figcaption><span>Samiul Hasan Sojib</span><span>MERN + Next.js</span></figcaption>
             <svg className="orbit-badge" viewBox="0 0 128 128" aria-hidden="true">
-              <circle className="disc" cx="64" cy="64" r="62"></circle>
-              <defs><path id="orbitPath" d="M64,64 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"></path></defs>
+              <defs>
+                <linearGradient id="orbitGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#2563eb" />
+                  <stop offset="100%" stopColor="#7c3aed" />
+                </linearGradient>
+                <path id="orbitPath" d="M64,64 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"></path>
+              </defs>
+              <circle className="disc" cx="64" cy="64" r="60" fill="url(#orbitGrad)"></circle>
+              <circle className="orbit-ring" cx="64" cy="64" r="63"></circle>
               <g className="spin"><text><textPath href="#orbitPath">FULL STACK DEVELOPER • MERN • NEXT.JS • </textPath></text></g>
               <text className="core" x="64" y="76" textAnchor="middle">&#10038;</text>
             </svg>
