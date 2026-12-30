@@ -104,11 +104,11 @@ export function Hero() {
               <span>React</span><b> / </b><span>Next.js</span><b> / </b><span>Node.js</span><b> / </b><span>Express.js</span><b> / </b><span>MongoDB</span>
             </p>
             <div className="hero-cta">
-              <a className="btn btn-solid" href="#projects">View My Projects
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+              <a className="btn btn-solid btn-projects" href="#projects">View My Projects
+                <svg className="btn-icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
               </a>
-              <a className="btn btn-outline" href="/assets/Samiul_Hasan_Sojib_Resume.pdf" target="_blank" rel="noopener noreferrer">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16" /></svg>
+              <a className="btn btn-outline btn-resume" href="/assets/Samiul_Hasan_Sojib_Resume.pdf" target="_blank" rel="noopener noreferrer">
+                <svg className="btn-icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5M4 19h16" /></svg>
                 Download Resume
               </a>
             </div>
