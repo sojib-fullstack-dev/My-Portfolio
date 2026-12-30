@@ -124,9 +124,9 @@ export function Hero() {
             <div className="portrait-frame">
               <Image src="/assets/profile.jpg" alt="Portrait of Samiul Hasan Sojib" width={1080} height={1080} priority />
             </div>
-            <span className="float-chip chip-react" aria-hidden="true">React</span>
-            <span className="float-chip chip-next" aria-hidden="true">Next.js</span>
-            <span className="float-chip chip-node" aria-hidden="true">Node.js</span>
+            <span className="float-chip chip-react" aria-hidden="true"><i style={{ color: "#0899c9" }}><ReactIcon /></i>React</span>
+            <span className="float-chip chip-next" aria-hidden="true"><i><NextIcon /></i>Next.js</span>
+            <span className="float-chip chip-node" aria-hidden="true"><i style={{ color: "#4c9a2a" }}><NodeIcon /></i>Node.js</span>
             <figcaption><span>Samiul Hasan Sojib</span><span>MERN + Next.js</span></figcaption>
             <svg className="orbit-badge" viewBox="0 0 128 128" aria-hidden="true">
               <defs>
