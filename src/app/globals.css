@@ -780,3 +780,103 @@ html.dark .modal-close{background:#111830;color:var(--ink)}
 html.dark .modal-close:hover{background:#f4f6ff;color:#0b1020}
 html.dark ::-webkit-scrollbar-track{background:#0b1020}
 html.dark ::-webkit-scrollbar-thumb{background:#33477f;border-color:#0b1020}
+
+/* ============ mobile hero order + navbar spacing + site motion ============ */
+/* desktop: copy left, portrait right, code card under portrait */
+.hero-grid{
+  grid-template-areas:"copy portrait" "copy code";
+  grid-template-rows:auto auto;row-gap:26px;
+}
+.hero-copy{grid-area:copy}
+.hero-grid .portrait{grid-area:portrait}
+.hero-grid .code-card{grid-area:code;margin-top:0}
+/* mobile/tablet: name (h1 above grid) -> portrait -> text/buttons -> code card */
+@media (max-width:980px){
+  .hero-grid{
+    grid-template-columns:1fr;
+    grid-template-areas:"portrait" "copy" "code";
+    gap:44px;margin-top:40px;
+  }
+  .hero-grid .portrait{width:min(440px,100%);margin-inline:auto}
+  .hero-grid .code-card{width:min(440px,100%);margin-inline:auto}
+}
+/* navbar: clear gap between theme toggle and burger on mobile */
+@media (max-width:980px){
+  .nav-inner{gap:18px}
+  .burger{margin-left:0;flex:none}
+  .theme-toggle{flex:none}
+}
+@media (max-width:560px){
+  .logo{gap:8px;min-width:0}
+  .logo .name{font-size:.95rem;white-space:nowrap}
+  .logo .name small{font-size:.58rem}
+}
+/* animated theme toggle + burger */
+.theme-toggle,.burger{transition:background .25s,color .25s,border-color .25s,transform .25s cubic-bezier(.2,.7,.3,1),box-shadow .25s}
+.theme-toggle:active,.burger:active{transform:scale(.93)}
+.theme-toggle svg{animation:icon-flip .5s cubic-bezier(.2,.7,.3,1)}
+@keyframes icon-flip{
+  from{transform:rotateY(90deg) rotate(-40deg) scale(.6);opacity:0}
+  to{transform:rotateY(0) rotate(0) scale(1);opacity:1}
+}
+.burger:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--accent-2)}
+.burger span{transition:transform .4s cubic-bezier(.68,-.4,.27,1.4),opacity .25s,width .3s}
+.burger span:nth-child(2){width:14px;align-self:flex-end;margin-right:14px}
+.burger:hover span:nth-child(2){width:20px}
+.burger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+/* mobile menu slides/fades in, links stagger */
+.mobile-menu{
+  display:block;opacity:0;visibility:hidden;transform:translateY(-14px);
+  transition:opacity .35s ease,transform .4s cubic-bezier(.2,.7,.3,1),visibility 0s .4s;
+}
+.mobile-menu.open{opacity:1;visibility:visible;transform:none;transition:opacity .3s ease,transform .4s cubic-bezier(.2,.7,.3,1)}
+.mobile-menu a{opacity:0;transform:translateX(-16px);transition:opacity .35s ease,transform .4s cubic-bezier(.2,.7,.3,1)}
+.mobile-menu.open a{opacity:1;transform:none}
+.mobile-menu.open a:nth-child(1){transition-delay:.05s}
+.mobile-menu.open a:nth-child(2){transition-delay:.1s}
+.mobile-menu.open a:nth-child(3){transition-delay:.15s}
+.mobile-menu.open a:nth-child(4){transition-delay:.2s}
+.mobile-menu.open a:nth-child(5){transition-delay:.25s}
+.mobile-menu.open a:nth-child(6){transition-delay:.3s}
+/* hero entrance */
+@keyframes rise-in{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.hero-meta{animation:rise-in .7s cubic-bezier(.2,.7,.3,1) both}
+.hero h1 .line{animation:rise-in .8s cubic-bezier(.2,.7,.3,1) both}
+.hero h1 .line-2{animation-delay:.12s}
+.hero-copy{animation:rise-in .8s cubic-bezier(.2,.7,.3,1) .24s both}
+.hero-grid .portrait{animation:rise-in .9s cubic-bezier(.2,.7,.3,1) .18s both}
+.hero-grid .code-card{animation:rise-in .8s cubic-bezier(.2,.7,.3,1) .38s both}
+/* richer hover/tap motion site-wide */
+.btn:active{transform:translate(0,0) scale(.97);box-shadow:2px 2px 0 var(--ink)}
+.btn svg{transition:transform .25s cubic-bezier(.2,.7,.3,1)}
+.btn:hover svg{transform:translate(2px,2px)}
+.soc-link{transition:color .2s,border-color .2s,transform .25s cubic-bezier(.2,.7,.3,1)}
+.soc-link:hover{transform:translateY(-3px)}
+nav.links a{transition:color .2s,border-color .2s,transform .25s cubic-bezier(.2,.7,.3,1)}
+nav.links a:hover{transform:translateY(-2px)}
+.logo .mark{transition:transform .35s cubic-bezier(.2,.7,.3,1),background .25s}
+.logo:hover .mark{transform:rotate(-8deg) scale(1.08)}
+.stat{transition:background .25s,color .25s,transform .3s cubic-bezier(.2,.7,.3,1)}
+.stat:hover{transform:translateY(-5px)}
+.portrait-frame img{transition:transform .7s cubic-bezier(.2,.7,.3,1)}
+.portrait:hover .portrait-frame img{transform:scale(1.035)}
+.code-card{transition:transform .35s cubic-bezier(.2,.7,.3,1),box-shadow .35s}
+.code-card:hover{transform:translate(-3px,-3px);box-shadow:14px 14px 0 var(--accent-2)}
+.project-media{transition:box-shadow .35s,transform .3s ease-out}
+.project-body h3{transition:color .25s,transform .3s cubic-bezier(.2,.7,.3,1)}
+.project:hover .project-body h3{transform:translateX(6px)}
+.contact-row .arrow{transition:transform .3s cubic-bezier(.2,.7,.3,1)}
+.contact-row:hover .arrow{transform:translate(5px,-5px)}
+.footer-links a{transition:color .2s,transform .25s cubic-bezier(.2,.7,.3,1)}
+.footer-links a:hover{transform:translateY(-2px)}
+.to-top{transition:transform .3s cubic-bezier(.2,.7,.3,1),box-shadow .3s,background .25s,color .25s}
+.to-top:hover{transform:translateY(-4px);box-shadow:7px 7px 0 var(--accent-2)}
+.modal-backdrop{animation:fade-in .3s ease both}
+.modal-panel{animation:rise-in .45s cubic-bezier(.2,.7,.3,1) both}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .hero-meta,.hero h1 .line,.hero-copy,.hero-grid .portrait,.hero-grid .code-card,
+  .theme-toggle svg,.modal-backdrop,.modal-panel{animation:none}
+  .mobile-menu,.mobile-menu a{transition:none;transform:none}
+  .mobile-menu a{opacity:1}
+}
