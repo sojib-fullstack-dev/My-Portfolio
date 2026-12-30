@@ -124,13 +124,8 @@
   }
   body {
     @apply text-foreground transition-colors duration-200;
-    background-color: #f8faf9;
-    background-image:
-      radial-gradient(ellipse 55rem 38rem at 88% -8%, rgba(110, 231, 183, 0.38), transparent 62%),
-      radial-gradient(ellipse 48rem 34rem at -12% 22%, rgba(165, 243, 252, 0.45), transparent 62%),
-      radial-gradient(ellipse 44rem 30rem at 55% 112%, rgba(221, 214, 254, 0.32), transparent 60%),
-      radial-gradient(ellipse 34rem 26rem at 18% 68%, rgba(254, 240, 138, 0.16), transparent 60%),
-      linear-gradient(180deg, #fbfdfc 0%, #f4f8f6 100%);
+    background-color: #ffffff;
+    background-image: none;
     background-attachment: fixed;
     background-repeat: no-repeat;
   }
@@ -148,8 +143,8 @@
     scroll-padding-top: 4rem;
   }
   ::selection {
-    color: #052e25;
-    background: rgba(110, 231, 183, 0.55);
+    color: #ffffff;
+    background: #ff5a1f;
   }
 }
 
@@ -259,3 +254,10 @@
     animation: none;
   }
 }
+/* Editorial redesign */
+.font-serif-display{font-family:Georgia,'Times New Roman',serif}
+@keyframes spin-slow{to{transform:rotate(360deg)}}
+.animate-spin-slow{animation:spin-slow 14s linear infinite}
+@keyframes marquee-x{to{transform:translateX(-50%)}}
+.marquee-track{animation:marquee-x 26s linear infinite}
+@media (prefers-reduced-motion:reduce){.animate-spin-slow,.marquee-track{animation:none}}

@@ -3,8 +3,7 @@ import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import { Footer } from '@/components/Footer';
 import { Navbar } from '@/components/Navbar';
-import { CursorGlow } from '@/components/CursorGlow';
-import { Preloader } from '@/components/Preloader';
+import { CursorChip } from '@/components/CursorChip';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -99,23 +98,15 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme');var d=t==='dark'||(t!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',d)}catch(e){}})();`,
-          }}
-        />
-      </head>
       <body className="min-h-full flex flex-col">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
-        <CursorGlow />
-        <Preloader />
+        <CursorChip />
         <a
           href="#main-content"
-          className="fixed left-4 top-3 z-[100] -translate-y-20 rounded-md bg-emerald-600 px-4 py-2 text-sm font-bold text-white transition-transform focus:translate-y-0"
+          className="fixed left-4 top-3 z-[100] -translate-y-20 rounded-md bg-[#ff5a1f] px-4 py-2 text-sm font-bold text-white transition-transform focus:translate-y-0"
         >
           Skip to content
         </a>
