@@ -116,7 +116,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <CursorChip />
         <a
           href="#main-content"
-          className="fixed left-4 top-3 z-[100] -translate-y-20 border-2 border-black bg-[#2563eb] px-4 py-2 text-sm font-bold text-white transition-transform focus:translate-y-0"
+          className="fixed left-4 top-3 z-[100] -translate-y-20 border-2 border-black bg-[#3b82f6] px-4 py-2 text-sm font-bold text-white transition-transform focus:translate-y-0"
         >
           Skip to content
         </a>
