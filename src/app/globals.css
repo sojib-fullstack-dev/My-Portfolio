@@ -1171,3 +1171,78 @@ html.dark .preloader{
   .preloader{display:none}
 }
 @media print{.preloader{display:none !important}}
+
+/* ============ hero problem-solving profile highlight ============ */
+.problem-profile{
+  position:relative;isolation:isolate;overflow:hidden;
+  display:flex;align-items:center;gap:16px;
+  width:min(100%,560px);margin-top:24px;padding:15px 18px;
+  color:var(--ink);border:2px solid transparent;
+  background:
+    linear-gradient(120deg,rgba(219,234,254,.92),rgba(237,233,254,.94)) padding-box,
+    var(--accent-gradient) border-box;
+  box-shadow:6px 6px 0 rgba(59,130,246,.28),0 0 0 0 rgba(139,92,246,.35);
+  animation:problem-profile-pulse 2.8s ease-in-out infinite;
+  transition:transform .25s cubic-bezier(.2,.7,.3,1),box-shadow .25s;
+}
+.problem-profile::after{
+  content:"";position:absolute;z-index:-1;inset:-40% auto -40% -35%;width:34%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.72),transparent);
+  transform:skewX(-18deg);animation:problem-profile-shine 3.6s ease-in-out infinite;
+}
+.problem-profile:hover,.problem-profile:focus-visible{
+  transform:translate(-2px,-2px);
+  box-shadow:9px 9px 0 rgba(139,92,246,.32),0 14px 34px rgba(59,130,246,.2);
+}
+.problem-profile:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.problem-profile-icon{
+  display:grid;place-items:center;flex:none;width:52px;height:52px;
+  color:#fff;background:var(--accent-gradient);border:2px solid var(--ink);
+  box-shadow:4px 4px 0 rgba(17,17,17,.9);
+}
+.problem-profile-icon svg{width:27px;height:27px}
+.problem-profile-copy{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.problem-profile-copy small{
+  color:var(--accent-dark);font-size:.7rem;font-weight:800;
+  letter-spacing:.14em;text-transform:uppercase;
+}
+.problem-profile-copy strong{
+  margin-top:2px;font-family:var(--font-bricolage),var(--font-archivo),sans-serif;
+  font-size:clamp(1.18rem,2.4vw,1.42rem);font-weight:800;letter-spacing:-.015em;
+}
+.problem-profile-copy>span{margin-top:2px;color:var(--muted);font-size:.9rem;font-weight:600}
+.problem-profile-arrow{
+  display:grid;place-items:center;flex:none;width:38px;height:38px;margin-left:auto;
+  color:var(--accent-dark);border:2px solid currentColor;border-radius:50%;
+  transition:transform .25s cubic-bezier(.2,.7,.3,1),background .25s,color .25s;
+}
+.problem-profile-arrow svg{width:18px;height:18px}
+.problem-profile:hover .problem-profile-arrow{
+  color:#fff;background:var(--accent-gradient);transform:translate(2px,-2px) rotate(8deg);
+}
+html.dark .problem-profile{
+  background:
+    linear-gradient(120deg,rgba(23,37,84,.96),rgba(49,32,96,.96)) padding-box,
+    linear-gradient(120deg,#60a5fa,#a78bfa) border-box;
+  box-shadow:6px 6px 0 rgba(96,165,250,.24),0 0 0 0 rgba(167,139,250,.3);
+}
+html.dark .problem-profile-copy small,html.dark .problem-profile-arrow{color:#a5b4fc}
+html.dark .problem-profile-copy>span{color:#c3cdea}
+html.dark .problem-profile-icon{border-color:#f4f6ff;box-shadow:4px 4px 0 rgba(0,0,0,.65)}
+@keyframes problem-profile-pulse{
+  0%,100%{box-shadow:6px 6px 0 rgba(59,130,246,.28),0 0 0 0 rgba(139,92,246,.28)}
+  50%{box-shadow:6px 6px 0 rgba(139,92,246,.34),0 0 0 7px rgba(139,92,246,0)}
+}
+@keyframes problem-profile-shine{
+  0%,58%{left:-35%}82%,100%{left:112%}
+}
+@media (max-width:560px){
+  .problem-profile{width:100%;gap:13px;padding:14px}
+  .problem-profile-icon{width:46px;height:46px}
+  .problem-profile-icon svg{width:24px;height:24px}
+  .problem-profile-copy>span{font-size:.84rem}
+  .problem-profile-arrow{width:34px;height:34px}
+}
+@media (prefers-reduced-motion:reduce){
+  .problem-profile,.problem-profile::after{animation:none}
+}
