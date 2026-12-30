@@ -1246,3 +1246,30 @@ html.dark .problem-profile-icon{border-color:#f4f6ff;box-shadow:4px 4px 0 rgba(0
 @media (prefers-reduced-motion:reduce){
   .problem-profile,.problem-profile::after{animation:none}
 }
+
+/* ============ hero CTA buttons: icon + shine animation ============ */
+.hero-cta .btn{position:relative;overflow:hidden;isolation:isolate}
+.hero-cta .btn::after{
+  content:"";position:absolute;top:-20%;bottom:-20%;left:-45%;width:38%;z-index:1;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);
+  transform:skewX(-18deg);pointer-events:none;
+}
+.hero-cta .btn:hover::after{animation:hero-btn-shine .75s ease}
+.hero-cta .btn:hover{transform:translate(-3px,-3px)}
+.hero-cta .btn-solid:hover{box-shadow:7px 7px 0 var(--ink)}
+.hero-cta .btn-outline:hover{box-shadow:7px 7px 0 var(--accent-2)}
+.hero-cta .btn:active{transform:translate(0,0) scale(.96);box-shadow:2px 2px 0 var(--ink)}
+.hero-cta .btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.hero-cta .btn svg{position:relative;z-index:2}
+.hero-cta .btn:hover svg{transform:none}
+.hero-cta .btn-projects:hover .btn-icon-arrow{animation:hero-arrow-slide .65s cubic-bezier(.2,.7,.3,1) infinite alternate}
+.hero-cta .btn-resume:hover .btn-icon-download{animation:hero-download-bounce .6s cubic-bezier(.2,.7,.3,1) infinite alternate}
+@keyframes hero-btn-shine{from{left:-45%}to{left:115%}}
+@keyframes hero-arrow-slide{from{transform:translateX(0)}to{transform:translateX(5px)}}
+@keyframes hero-download-bounce{from{transform:translateY(-1px)}to{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){
+  .hero-cta .btn:hover::after,
+  .hero-cta .btn-projects:hover .btn-icon-arrow,
+  .hero-cta .btn-resume:hover .btn-icon-download{animation:none}
+  .hero-cta .btn:hover{transform:none}
+}
