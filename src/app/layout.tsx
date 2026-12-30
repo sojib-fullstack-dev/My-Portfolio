@@ -9,6 +9,7 @@ import './globals.css';
 import { Footer } from '@/components/Footer';
 import { Navbar } from '@/components/Navbar';
 import { CursorChip } from '@/components/CursorChip';
+import { Preloader } from '@/components/Preloader';
 
 const SITE_URL = 'https://sojib-fullstack-dev.vercel.app';
 
@@ -113,6 +114,13 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(sessionStorage.getItem('shs-intro-seen')||window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('preloader-skip')}else{sessionStorage.setItem('shs-intro-seen','1')}}catch(e){document.documentElement.classList.add('preloader-skip')}",
+          }}
+        />
+        <Preloader />
         <CursorChip />
         <a
           href="#main-content"
