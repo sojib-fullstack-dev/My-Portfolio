@@ -4,6 +4,7 @@ import * as React from "react"
 import { socials } from "./icons"
 
 const phrases = ["building interfaces", "connecting APIs", "shipping products", "clean code, real results"]
+const titles = ["Full Stack Developer", "MERN Stack Developer", "Lead Generation Specialist"]
 const marquee = ["React", "Next.js", "TypeScript", "Node.js", "Express.js", "MongoDB", "Tailwind CSS", "REST APIs"]
 const stats = [
   { value: "MERN", label: "MongoDB · Express.js · React · Node.js" },
@@ -13,6 +14,24 @@ const stats = [
 ]
 
 export function Hero() {
+  const [title, setTitle] = React.useState(titles[0])
+  React.useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    let ti = 0, ci = titles[0].length, deleting = true, timer = 0
+    const tick = () => {
+      if (deleting) {
+        ci--
+        if (ci <= 0) { deleting = false; ti = (ti + 1) % titles.length; ci = 0 }
+      } else {
+        ci++
+        if (ci >= titles[ti].length) { deleting = true; setTitle(titles[ti]); timer = window.setTimeout(tick, 2100); return }
+      }
+      setTitle(titles[ti].slice(0, ci))
+      timer = window.setTimeout(tick, deleting ? 30 : 62)
+    }
+    timer = window.setTimeout(tick, 2100)
+    return () => window.clearTimeout(timer)
+  }, [])
   const [typed, setTyped] = React.useState(phrases[0])
   React.useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
@@ -47,6 +66,12 @@ export function Hero() {
         </h1>
         <div className="hero-grid">
           <div className="hero-copy">
+            <p className="titles-line" aria-label="Full Stack Developer, MERN Stack Developer, Lead Generation Specialist">
+              <span className="titles-code" aria-hidden="true">const titles = [</span>
+              <span className="titles-typed" aria-hidden="true">&quot;{title}&quot;</span>
+              <span className="titles-caret" aria-hidden="true"></span>
+              <span className="titles-code" aria-hidden="true">]</span>
+            </p>
             <p className="tagline">Creating scalable web applications &amp; <span className="serif">meaningful</span> digital experiences.</p>
             <p className="tagline-2">From Idea to Launch &mdash; Clean Code, Real Results</p>
             <p className="intro">I&rsquo;m a <strong>Full Stack Developer (MERN)</strong> focused on building responsive, user-friendly web applications with modern technologies &mdash; from clean interfaces to APIs, authentication, and databases.</p>

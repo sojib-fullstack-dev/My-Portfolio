@@ -1,4 +1,5 @@
 "use client"
+import Image from "next/image"
 import * as React from "react"
 import { ArrowUpRightIcon } from "./icons"
 const items = [
@@ -59,7 +60,7 @@ export function Navbar() {
       <header className="nav" id="nav">
         <div className="wrap nav-inner">
           <a className="logo" href="#home" aria-label="Samiul Hasan Sojib — home">
-            <span className="mark">S</span>
+            <span className="mark"><Image src="/assets/profile.jpg" alt="" width={1080} height={1080} priority /></span>
             <span className="name">Samiul Hasan Sojib<small>Full Stack Developer</small></span>
           </a>
           <nav className="links" aria-label="Main">
