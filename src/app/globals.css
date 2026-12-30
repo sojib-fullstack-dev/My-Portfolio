@@ -1079,3 +1079,17 @@ html.dark .contact-row:hover{background:rgba(147,197,253,.07)}
 html.dark .contact-row small{color:#a5b4fc}
 html.dark .contact-row .arrow{color:#93c5fd}
 html.dark footer{background:#080d1c}
+
+/* phone / whatsapp single row actions */
+.contact-actions{margin-left:auto;flex:none;display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.contact-actions a{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;
+  border:2px solid var(--ink);font-weight:700;font-size:.95rem;background:#fff;color:var(--ink);
+  box-shadow:3px 3px 0 var(--accent);transition:transform .2s,box-shadow .2s,background .2s,color .2s;
+}
+.contact-actions a:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--accent-2);background:linear-gradient(120deg,var(--accent),var(--accent-2));color:#fff}
+html.dark .contact-actions a{background:#16224d;color:var(--ink);border-color:#46598f}
+@media (max-width:560px){
+  .contact-row-phone{align-items:flex-start;flex-direction:column;gap:14px}
+  .contact-actions{margin-left:0;justify-content:flex-start}
+}
