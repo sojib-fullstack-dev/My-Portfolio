@@ -46,7 +46,7 @@ export function Hero() {
           </span>
         </h1>
         <div className="hero-grid">
-          <div>
+          <div className="hero-copy">
             <p className="tagline">Creating scalable web applications &amp; <span className="serif">meaningful</span> digital experiences.</p>
             <p className="tagline-2">From Idea to Launch &mdash; Clean Code, Real Results</p>
             <p className="intro">I&rsquo;m a <strong>Full Stack Developer (MERN)</strong> focused on building responsive, user-friendly web applications with modern technologies &mdash; from clean interfaces to APIs, authentication, and databases.</p>
@@ -80,15 +80,15 @@ export function Hero() {
               <g className="spin"><text><textPath href="#orbitPath">FULL STACK DEVELOPER • MERN • NEXT.JS • </textPath></text></g>
               <text className="core" x="64" y="76" textAnchor="middle">&#10038;</text>
             </svg>
-            <div className="code-card" aria-label="Developer profile in code">
-              <div className="dots" aria-hidden="true"><i></i><i></i><i></i></div>
-              <div><span className="p">$</span> <span className="typed-line">{typed}</span><span className="caret" aria-hidden="true"></span></div>
-              <div><span className="k">const</span> sojib <span className="p">=</span> {"{"}</div>
-              <div>&nbsp;&nbsp;stack: [<span className="s">&quot;React&quot;</span>, <span className="s">&quot;Next.js&quot;</span>, <span className="s">&quot;Node.js&quot;</span>, <span className="s">&quot;MongoDB&quot;</span>],</div>
-              <div>&nbsp;&nbsp;focus: <span className="s">&quot;clean code, real results&quot;</span></div>
-              <div>{"}"}</div>
-            </div>
           </figure>
+          <div className="code-card" aria-label="Developer profile in code">
+            <div className="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div><span className="p">$</span> <span className="typed-line">{typed}</span><span className="caret" aria-hidden="true"></span></div>
+            <div><span className="k">const</span> sojib <span className="p">=</span> {"{"}</div>
+            <div>&nbsp;&nbsp;stack: [<span className="s">&quot;React&quot;</span>, <span className="s">&quot;Next.js&quot;</span>, <span className="s">&quot;Node.js&quot;</span>, <span className="s">&quot;MongoDB&quot;</span>],</div>
+            <div>&nbsp;&nbsp;focus: <span className="s">&quot;clean code, real results&quot;</span></div>
+            <div>{"}"}</div>
+          </div>
         </div>
       </div>
 
