@@ -36,7 +36,7 @@ const projects: Project[] = [
     ],
     github: "https://github.com/sojib-fullstack-dev/HathBodol-Client",
     live: "https://hathbodol.vercel.app/",
-    imageName: "hathbodol.png",
+    imageName: "hathbodol.jpg",
     features: [
       "Role-based Buyer, Seller, and Admin dashboards with seller verification and listing moderation.",
       "Search, filter, sort, and paginate listings; buyers can wishlist products, place orders, and track delivery.",
@@ -305,7 +305,7 @@ function ProjectMedia({ project }: { project: Project }) {
           <div><p style={{ fontWeight: 800, textTransform: "uppercase" }}>{project.name}</p><p style={{ color: "#b9b9b4", fontSize: ".9rem", marginTop: 8 }}>{project.tech.join(" · ")}</p></div>
         </div>
       ) : (
-        <Image src={`/assets/${project.imageName}`} alt={`${project.name} project screenshot`} width={1400} height={875} sizes="(max-width: 900px) 100vw, 680px" onError={() => setFailed(true)} />
+        <Image src={`/assets/${project.imageName}`} alt={`${project.name} project screenshot`} width={1200} height={750} sizes="(max-width: 900px) 100vw, 680px" loading="lazy" onError={() => setFailed(true)} />
       )}
     </div>
   )

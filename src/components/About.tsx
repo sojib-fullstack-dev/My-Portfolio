@@ -15,10 +15,10 @@ export function About() {
           <span className="index" aria-hidden="true">01</span>
         </div>
         <div className="about-grid">
-          <p className="about-statement reveal">Full stack developer building for the <span className="serif">web</span> &mdash; thoughtful, responsive applications, from the user interface through the backend.</p>
+          <p className="about-statement reveal">Full Stack Developer building for the <span className="serif">web</span> &mdash; from interface to backend.</p>
           <div className="about-copy reveal reveal-d1">
-            <p>I&rsquo;m a <strong>Full Stack Developer</strong> working mainly with the MERN stack and Next.js. I build useful, responsive web applications with polished React and Next.js interfaces, practical APIs, and dependable server-side features.</p>
-            <p>From the first idea to deployment, I connect clean interfaces to real product workflows &mdash; authentication, dashboards, payments, and data that fits the app &mdash; then keep improving what real users experience.</p>
+            <p>I&rsquo;m a <strong>Full Stack Developer</strong> working with the MERN stack and Next.js. I build responsive web apps with clean interfaces, practical APIs, authentication, dashboards, and payments.</p>
+            <p>From idea to deployment, I focus on real features that are fast, clear, and easy to use.</p>
             <p className="about-stack" aria-label="Core stack">
               Next.js<b> / </b>React<b> / </b>TypeScript<b> / </b>Tailwind CSS<b> / </b>Node.js<b> / </b>Express.js<b> / </b>MongoDB<b> / </b>REST APIs
             </p>
@@ -29,7 +29,7 @@ export function About() {
           <article className="focus reveal">
             <span className="no">A.</span>
             <h3>Modern Web Development</h3>
-            <p>I build full stack applications with Next.js, React, TypeScript, Node.js, Express, and MongoDB, connecting clean interfaces to useful backend features and APIs.</p>
+            <p>Next.js, React, TypeScript, Node.js, Express, and MongoDB &mdash; clean interfaces connected to useful backend features.</p>
           </article>
           <article className="focus reveal">
             <span className="no">B.</span>
