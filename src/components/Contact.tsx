@@ -1,9 +1,4 @@
 import { socials } from "./icons"
-const rows = [
-  { label: "Email", value: "samiulhasansojib069@gmail.com", href: "mailto:samiulhasansojib069@gmail.com" },
-  { label: "Phone", value: "01858022790", href: "tel:01858022790" },
-  { label: "WhatsApp", value: "01858022790", href: "https://wa.me/8801858022790" },
-]
 const contactSocials = [socials[1], socials[0], socials[2]]
 export function Contact() {
   return (
@@ -23,12 +18,17 @@ export function Contact() {
             </div>
           </div>
           <div className="contact-rows reveal reveal-d1">
-            {rows.map((r) => (
-              <a key={r.label} className="contact-row" href={r.href} {...(r.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-                <span><small>{r.label}</small><b>{r.value}</b></span>
-                <span className="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></span>
-              </a>
-            ))}
+            <a className="contact-row" href="mailto:samiulhasansojib069@gmail.com">
+              <span><small>Email</small><b>samiulhasansojib069@gmail.com</b></span>
+              <span className="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></span>
+            </a>
+            <div className="contact-row contact-row-phone">
+              <span><small>Phone / WhatsApp</small><b>01858022790</b></span>
+              <span className="contact-actions">
+                <a href="tel:01858022790">Call</a>
+                <a href="https://wa.me/8801858022790" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              </span>
+            </div>
           </div>
         </div>
       </div>
