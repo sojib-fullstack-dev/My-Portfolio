@@ -1048,6 +1048,8 @@ html.dark .float-chip{background:#141b36;color:#fff;border-color:#fff}
 .contact-row .arrow{color:var(--accent)}
 .contact-row:hover .arrow{color:var(--accent-2)}
 footer{background:#101736}
+.footer-brand{max-width:560px}
+.footer-tagline{margin-top:12px;color:#b9c3de;font-size:1rem;line-height:1.65}
 
 /* dark mode contact: deep navy, calm, readable */
 html.dark .contact{
