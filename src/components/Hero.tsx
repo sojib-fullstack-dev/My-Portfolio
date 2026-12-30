@@ -42,9 +42,6 @@ export function Hero() {
         <h1>
           <span className="line">Samiul Hasan</span>
           <span className="line line-2">
-            <span className="thumb" aria-hidden="true">
-              <Image src="/assets/profile.jpg" alt="" width={1080} height={1080} />
-            </span>
             <span className="sojib">Sojib</span>
           </span>
         </h1>
