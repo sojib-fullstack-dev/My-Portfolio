@@ -19,17 +19,19 @@ const SITE_URL = 'https://sojib-fullstack-dev.vercel.app';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Samiul Hasan Sojib | Full-Stack Web Developer',
+  title: 'Samiul Hasan Sojib | Full Stack Developer',
   description:
-    'Portfolio of Samiul Hasan Sojib, a full-stack web developer building responsive MERN and Next.js applications and data-driven lead generation solutions.',
+    'Portfolio of Samiul Hasan Sojib, a Full Stack Developer building responsive, user-friendly web applications with the MERN stack and Next.js.',
   applicationName: 'Samiul Hasan Sojib Portfolio',
   keywords: [
     'Samiul Hasan Sojib',
-    'Full-Stack Developer',
+    'Full Stack Developer',
     'MERN Stack',
     'Next.js',
     'React',
-    'Lead Generation',
+    'TypeScript',
+    'Node.js',
+    'MongoDB',
   ],
   authors: [{ name: 'Samiul Hasan Sojib', url: SITE_URL }],
   creator: 'Samiul Hasan Sojib',
@@ -41,23 +43,23 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: SITE_URL,
     siteName: 'Samiul Hasan Sojib Portfolio',
-    title: 'Samiul Hasan Sojib | Full-Stack Web Developer',
+    title: 'Samiul Hasan Sojib | Full Stack Developer',
     description:
-      'Portfolio of Samiul Hasan Sojib, a full-stack web developer building responsive MERN and Next.js applications and data-driven lead generation solutions.',
+      'Portfolio of Samiul Hasan Sojib, a Full Stack Developer building responsive, user-friendly web applications with the MERN stack and Next.js.',
     images: [
       {
         url: '/assets/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Samiul Hasan Sojib — Full-Stack Web Developer',
+        alt: 'Samiul Hasan Sojib — Full Stack Developer',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Samiul Hasan Sojib | Full-Stack Web Developer',
+    title: 'Samiul Hasan Sojib | Full Stack Developer',
     description:
-      'Portfolio of Samiul Hasan Sojib, a full-stack web developer building responsive MERN and Next.js applications.',
+      'Portfolio of Samiul Hasan Sojib, a Full Stack Developer building responsive, user-friendly web applications with the MERN stack and Next.js.',
     images: ['/assets/og-image.png'],
     creator: '@sojib_fullstack',
   },
@@ -78,9 +80,9 @@ const personJsonLd = {
   '@type': 'Person',
   name: 'Samiul Hasan Sojib',
   url: SITE_URL,
-  jobTitle: 'Full-Stack Web Developer',
+  jobTitle: 'Full Stack Developer',
   description:
-    'Full-stack web developer specializing in the MERN stack and Next.js, with experience in lead generation and data management.',
+    'Full Stack Developer specializing in the MERN stack and Next.js, building responsive web applications from frontend to backend.',
   sameAs: [
     'https://github.com/sojib-fullstack-dev',
     'https://www.linkedin.com/in/samiul-hasan-sojib/',

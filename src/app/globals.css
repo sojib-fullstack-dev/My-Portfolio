@@ -140,7 +140,7 @@
   html {
     @apply font-sans;
     scroll-behavior: smooth;
-    scroll-padding-top: 4rem;
+    scroll-padding-top: 5.5rem;
   }
   ::selection {
     color: #ffffff;
@@ -261,3 +261,11 @@
 @keyframes marquee-x{to{transform:translateX(-50%)}}
 .marquee-track{animation:marquee-x 26s linear infinite}
 @media (prefers-reduced-motion:reduce){.animate-spin-slow,.marquee-track{animation:none}}
+
+/* User-friendly pass: clear focus, comfortable anchors, calmer motion */
+section[id] { scroll-margin-top: 5rem; }
+:focus-visible { outline: 3px solid #ff5a1f; outline-offset: 3px; }
+body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
