@@ -36,7 +36,7 @@ export function Preloader() {
       <div className="preloader-inner">
         <div className="preloader-photo">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/assets/profile-face.jpg" alt="" width={512} height={512} fetchPriority="high" />
+          <img src="/assets/profile.jpg" alt="" width={1080} height={1080} fetchPriority="high" />
           <span className="preloader-ring" />
         </div>
         <p className="preloader-name">
