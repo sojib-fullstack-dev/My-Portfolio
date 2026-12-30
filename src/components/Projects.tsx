@@ -1,8 +1,7 @@
 "use client"
-
 import Image from "next/image"
 import * as React from "react"
-import { ExternalLink, GitBranch, Layers3, X } from "lucide-react"
+import { ArrowUpRightIcon } from "./icons"
 
 interface Project {
   name: string
@@ -276,119 +275,116 @@ function domainOf(url: string) {
   try { return new URL(url).hostname } catch { return url }
 }
 
-function ProjectPreview({ project }: { project: Project }) {
-  const [imageFailed, setImageFailed] = React.useState(false)
+
+const categories: Record<string, string> = {
+  "HathBodol": "Marketplace",
+  "ParcelPro": "Courier Platform",
+  "PizzaHut": "Food Ordering",
+  "Community Serve": "Community Service",
+  "Wanderlast": "Travel Booking",
+  "Bazar Dor": "Market Prices",
+  "Hero Apps": "Web Application",
+  "Fit-Log": "Web Application",
+  "Book Vibe": "Web Application",
+  "Dev Stack": "Web Application",
+  "DEVCONF2026": "Conference Website",
+  "Demo Portfolio": "Portfolio Website",
+}
+
+function ProjectMedia({ project }: { project: Project }) {
+  const [failed, setFailed] = React.useState(false)
   return (
-    <div className="border-b-2 border-black">
-      <div className="flex items-center gap-2 border-b border-black/15 bg-white px-3 py-2">
-        <span className="size-2.5 rounded-full bg-[#ff5a1f]" aria-hidden="true" />
-        <span className="size-2.5 rounded-full bg-black/25" aria-hidden="true" />
-        <span className="size-2.5 rounded-full bg-black/25" aria-hidden="true" />
-        <span className="ml-2 truncate font-mono text-[11px] text-black/55">https://{domainOf(project.live)}</span>
+    <div className="project-media">
+      <div className="browser-bar" aria-hidden="true">
+        <span className="dots"><i></i><i></i><i></i></span>
+        <span className="url"><span className="lock">https://</span>{domainOf(project.live)}</span>
+        <span>&#8635;</span>
       </div>
-      {imageFailed ? (
-        <div role="img" aria-label={`${project.name} project preview placeholder using ${project.tech.join(", ")}`} className="flex aspect-[18/10] items-center justify-center bg-black px-6 text-center text-white">
-          <div>
-            <Layers3 className="mx-auto mb-3 size-8 text-[#ff5a1f]" aria-hidden="true" />
-            <p className="text-xl font-black uppercase">{project.name}</p>
-            <p className="mt-2 font-mono text-xs text-white/60">{project.tech.join(" · ")}</p>
-          </div>
+      {failed ? (
+        <div role="img" aria-label={`${project.name} project preview placeholder`} style={{ aspectRatio: "16/10", display: "grid", placeItems: "center", background: "#111", color: "#fff", textAlign: "center", padding: 24 }}>
+          <div><p style={{ fontWeight: 800, textTransform: "uppercase" }}>{project.name}</p><p style={{ color: "#b9b9b4", fontSize: ".9rem", marginTop: 8 }}>{project.tech.join(" · ")}</p></div>
         </div>
       ) : (
-        <div className="relative aspect-[18/10] overflow-hidden bg-black/5">
-          <Image src={`/assets/${project.imageName}`} alt={`${project.name} project screenshot`} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" onError={() => setImageFailed(true)} />
-        </div>
+        <Image src={`/assets/${project.imageName}`} alt={`${project.name} project screenshot`} width={1400} height={875} sizes="(max-width: 900px) 100vw, 680px" onError={() => setFailed(true)} />
       )}
     </div>
   )
 }
 
 export function Projects() {
-  const [selectedProject, setSelectedProject] = React.useState<Project | null>(null)
-  const [showAllProjects, setShowAllProjects] = React.useState(false)
-  const visibleProjects = showAllProjects ? projects : projects.slice(0, 3)
+  const [selected, setSelected] = React.useState<Project | null>(null)
+  const [showAll, setShowAll] = React.useState(false)
+  const visible = showAll ? projects : projects.slice(0, 3)
   React.useEffect(() => {
-    if (!selectedProject) return
-    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setSelectedProject(null) }
+    if (!selected) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setSelected(null) }
     document.body.style.overflow = "hidden"
-    window.addEventListener("keydown", closeOnEscape)
-    return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", closeOnEscape) }
-  }, [selectedProject])
+    window.addEventListener("keydown", onKey)
+    return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", onKey) }
+  }, [selected])
 
   return (
-    <section id="projects" className="bg-white px-4 py-16 sm:px-6 sm:py-24 lg:px-8" aria-labelledby="projects-heading">
-      <div className="mx-auto max-w-7xl">
-        <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#ff5a1f]">GET /projects — 200 OK · Web Development Projects</p>
-        <h2 id="projects-heading" className="mt-3 text-4xl font-black uppercase tracking-tight text-black sm:text-6xl">Featured <span className="font-serif-display font-normal normal-case italic text-[#ff5a1f]">Projects</span></h2>
-        <p className="mt-4 max-w-2xl text-base leading-8 text-black/75">Selected web projects and experiments with live demos and source code.</p>
+    <section id="projects" className="projects" aria-labelledby="projects-heading">
+      <div className="wrap">
+        <div className="sec-top reveal" data-route="GET /projects — 200 OK">
+          <h2 id="projects-heading">Featured<br /><span className="serif">projects</span></h2>
+          <span className="index" aria-hidden="true">04</span>
+        </div>
+        <p className="sec-lead reveal">Selected web projects and experiments with live demos and source code.</p>
 
-        <div id="projects-grid" className="mt-12 grid gap-8 md:grid-cols-2">
-          {visibleProjects.map((project, index) => (
-            <article key={project.name} className="group flex h-full flex-col border-2 border-black bg-white shadow-[8px_8px_0_#000] transition-transform hover:-translate-y-1">
-              <ProjectPreview project={project} />
-              <div className="flex h-full flex-col p-6">
-                <div className="flex items-start justify-between gap-3">
-                  <h3 className="text-2xl font-black uppercase tracking-tight text-black">{project.name}</h3>
-                  <span className="font-mono text-sm font-black text-[#ff5a1f]">{String(index + 1).padStart(2, "0")}</span>
+        <div id="projects-list">
+          {visible.map((project, index) => (
+            <article key={project.name} className={`project reveal${index % 2 === 1 ? " flip" : ""}`}>
+              <ProjectMedia project={project} />
+              <div className="project-body">
+                <div className="p-top">
+                  <span className="p-num">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="p-cat">{categories[project.name] ?? "Web Application"}</span>
                 </div>
-                <p className="mt-3 line-clamp-3 text-sm leading-6 text-black/65">{project.description}</p>
-                <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={`${project.name} technologies`}>
-                  {project.tech.map((tech) => (
-                    <li key={tech} className="border border-black/25 px-2 py-1 font-mono text-[10px] font-bold uppercase text-black/70">{tech}</li>
+                <h3>{project.name}</h3>
+                <p>{project.description}</p>
+                <p className="project-tech">
+                  {project.tech.slice(0, 3).map((t, i) => (
+                    <React.Fragment key={t}>{i > 0 && <b> / </b>}{t}</React.Fragment>
                   ))}
-                </ul>
-                <div className="mt-auto grid grid-cols-3 gap-2 pt-6 max-sm:grid-cols-1">
-                  <a href={project.live} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center gap-2 bg-[#ff5a1f] px-3 text-sm font-black uppercase text-white shadow-[4px_4px_0_#000]"><ExternalLink className="size-4" aria-hidden="true" />Live Demo</a>
-                  <a href={project.github} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center gap-2 border-2 border-black px-3 text-sm font-black uppercase text-black hover:bg-black hover:text-white"><GitBranch className="size-4" aria-hidden="true" />GitHub</a>
-                  <button type="button" onClick={() => setSelectedProject(project)} className="inline-flex h-12 items-center justify-center border-2 border-black px-3 text-sm font-black uppercase text-black hover:bg-black hover:text-white">Details</button>
+                  {project.tech.length > 3 && <><b> / </b><span className="more">+{project.tech.length - 3} more</span></>}
+                </p>
+                <div className="project-actions">
+                  <a className="btn btn-solid" href={project.live} target="_blank" rel="noopener noreferrer">Live Demo <ArrowUpRightIcon /></a>
+                  <a className="btn btn-outline" href={project.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <button type="button" className="btn btn-outline" onClick={() => setSelected(project)}>Details</button>
                 </div>
               </div>
             </article>
           ))}
         </div>
 
-        <div className="mt-12 flex justify-center">
-          <button
-            type="button"
-            onClick={() => setShowAllProjects((value) => !value)}
-            aria-expanded={showAllProjects}
-            aria-controls="projects-grid"
-            className="inline-flex h-14 w-full items-center justify-center border-2 border-black bg-[#ff5a1f] px-10 text-base font-black uppercase text-white shadow-[5px_5px_0_#000] transition-transform hover:-translate-y-0.5 sm:w-auto"
-          >
-            {showAllProjects ? "Show Less" : `See All Projects (${projects.length})`}
+        <div className="see-all-row">
+          <button type="button" className="btn btn-accent" onClick={() => setShowAll((v) => !v)} aria-expanded={showAll} aria-controls="projects-list">
+            {showAll ? "Show Less" : `See All Projects (${projects.length})`}
           </button>
         </div>
       </div>
 
-      {selectedProject && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4" role="presentation" onMouseDown={(e) => { if (e.target === e.currentTarget) setSelectedProject(null) }}>
-          <div role="dialog" aria-modal="true" aria-labelledby="project-modal-title" className="relative max-h-[calc(100vh-2rem)] w-full max-w-2xl overflow-y-auto border-2 border-black bg-white shadow-[10px_10px_0_#ff5a1f]">
-            <button type="button" onClick={() => setSelectedProject(null)} className="absolute right-4 top-4 z-10 inline-flex size-11 items-center justify-center border-2 border-black bg-white text-black hover:bg-black hover:text-white" aria-label="Close project details"><X className="size-5" aria-hidden="true" /></button>
-            <div className="border-b-2 border-black p-6 pr-16 sm:p-7">
-              <p className="font-mono text-xs font-bold uppercase tracking-widest text-[#ff5a1f]">Project Details</p>
-              <h3 id="project-modal-title" className="mt-2 text-3xl font-black uppercase text-black">{selectedProject.name}</h3>
-            </div>
-            <div className="grid gap-6 p-6 sm:p-7">
-              <section aria-labelledby="overview-heading">
-                <h4 id="overview-heading" className="font-black uppercase text-black">Overview</h4>
-                <p className="mt-2 leading-7 text-black/65">{selectedProject.description}</p>
-              </section>
-              <section aria-labelledby="stack-heading">
-                <h4 id="stack-heading" className="font-black uppercase text-black">Tech Stack</h4>
-                <ul className="mt-3 flex flex-wrap gap-1.5">{selectedProject.tech.map((tech) => (<li key={tech} className="border border-black/25 px-2.5 py-1 font-mono text-[11px] font-bold uppercase">{tech}</li>))}</ul>
-              </section>
-              <section aria-labelledby="features-heading">
-                <h4 id="features-heading" className="font-black uppercase text-black">Features</h4>
-                <ul className="mt-2 list-inside list-disc space-y-1 text-sm leading-6 text-black/65 marker:text-[#ff5a1f]">{selectedProject.features.map((f) => (<li key={f}>{f}</li>))}</ul>
-              </section>
-              <section aria-labelledby="improvements-heading">
-                <h4 id="improvements-heading" className="font-black uppercase text-black">Potential Improvements</h4>
-                <ul className="mt-2 list-inside list-disc space-y-1 text-sm leading-6 text-black/65 marker:text-[#ff5a1f]">{selectedProject.improvements.map((f) => (<li key={f}>{f}</li>))}</ul>
-              </section>
-              <section className="grid gap-3 border-t-2 border-black pt-6 sm:grid-cols-2" aria-label="Project links">
-                <a href={selectedProject.live} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center gap-2 bg-[#ff5a1f] px-4 text-sm font-black uppercase text-white shadow-[4px_4px_0_#000]"><ExternalLink className="size-4" aria-hidden="true" />Live URL</a>
-                <a href={selectedProject.github} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center gap-2 border-2 border-black px-4 text-sm font-black uppercase text-black hover:bg-black hover:text-white"><GitBranch className="size-4" aria-hidden="true" />GitHub URL</a>
-              </section>
+      {selected && (
+        <div className="modal-backdrop" role="presentation" onMouseDown={(e) => { if (e.target === e.currentTarget) setSelected(null) }}>
+          <div role="dialog" aria-modal="true" aria-labelledby="project-modal-title" className="modal-panel">
+            <button type="button" className="modal-close" onClick={() => setSelected(null)} aria-label="Close project details">&times;</button>
+            <p style={{ fontFamily: "var(--mono)", fontSize: ".75rem", fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: "var(--accent-dark)" }}>Project Details</p>
+            <h3 id="project-modal-title" style={{ marginTop: 10 }}>{selected.name}</h3>
+            <h4>Overview</h4>
+            <p style={{ marginTop: 8 }}>{selected.description}</p>
+            <h4>Tech Stack</h4>
+            <p className="project-tech" style={{ marginTop: 8 }}>
+              {selected.tech.map((t, i) => (<React.Fragment key={t}>{i > 0 && <b> / </b>}{t}</React.Fragment>))}
+            </p>
+            <h4>Features</h4>
+            <ul>{selected.features.map((f) => (<li key={f}>{f}</li>))}</ul>
+            <h4>Potential Improvements</h4>
+            <ul>{selected.improvements.map((f) => (<li key={f}>{f}</li>))}</ul>
+            <div className="project-actions">
+              <a className="btn btn-solid" href={selected.live} target="_blank" rel="noopener noreferrer">Live URL <ArrowUpRightIcon /></a>
+              <a className="btn btn-outline" href={selected.github} target="_blank" rel="noopener noreferrer">GitHub URL</a>
             </div>
           </div>
         </div>

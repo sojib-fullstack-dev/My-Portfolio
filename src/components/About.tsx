@@ -1,51 +1,55 @@
-import { ArrowUpRight, Code2, Server, ShieldCheck } from "lucide-react"
-const highlights = [
-  { value: "MERN + Next.js", label: "Main Stack", detail: "MongoDB · Express.js · React · Node.js · Next.js", icon: Code2 },
-  { value: "Frontend → Backend", label: "Full Stack Development", detail: "Clean interfaces connected to APIs and databases", icon: Server },
-  { value: "Auth & Payments", label: "Real-World Features", detail: "Authentication, dashboards, and payment integration", icon: ShieldCheck },
+const craft = [
+  { no: "01 / Frontend", title: "Interfaces with intention", text: "I build responsive React and Next.js experiences that feel clear, fast, and natural to use.", tech: "React · Next.js · Tailwind" },
+  { no: "02 / Full stack", title: "Frontend meets backend", text: "I connect polished interfaces to practical server logic, APIs, and real product workflows.", tech: "TypeScript · Node.js · Express" },
+  { no: "03 / Backend", title: "APIs built for the product", text: "I shape REST APIs around the way people use an app, keeping features connected and maintainable.", tech: "REST API · Express · Node.js" },
+  { no: "04 / Data", title: "Data that fits the app", text: "I use MongoDB to structure application data around real features, relationships, and user needs.", tech: "MongoDB · Mongoose · Models" },
+  { no: "05 / Product details", title: "The details make it feel right", text: "Thoughtful responsive layouts, useful feedback, and smooth interactions turn features into a product.", tech: "Responsive UI · UX · Polish" },
+  { no: "06 / Shipping", title: "From local build to live", text: "I take projects through iteration and deployment, then keep improving what real users experience.", tech: "Git · Vercel · Iteration" },
 ]
 export function About() {
   return (
-    <section id="about" className="bg-white px-4 py-16 sm:px-6 sm:py-24 lg:px-8" aria-labelledby="about-heading">
-      <div className="mx-auto max-w-7xl">
-        <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#ff5a1f]">GET /about — 200 OK · About Me</p>
-        <h2 id="about-heading" className="mt-3 max-w-4xl text-4xl font-black uppercase leading-[1.02] tracking-tight text-black sm:text-6xl">
-          Full Stack Developer <span className="font-serif-display font-normal normal-case italic text-[#ff5a1f]">building for the web</span>
-        </h2>
-        <p className="mt-5 max-w-2xl text-base leading-8 text-black/75 sm:text-lg">My focus is web development: building thoughtful, responsive web applications, from the user interface through the backend.</p>
-        <div className="mt-12 grid gap-10 lg:grid-cols-[1.15fr_0.85fr]">
-          <article className="border-2 border-black bg-white p-6 shadow-[10px_10px_0_#000] sm:p-10">
-            <p className="text-lg leading-9 text-black/80 sm:text-xl sm:leading-10">
-              I&apos;m a <strong className="text-black">Full Stack Developer</strong> working mainly with the MERN stack and Next.js, with professional experience at Sherpur IT Center (Sep–Nov 2026). I build useful, responsive web applications with polished React and Next.js interfaces, practical APIs, and dependable server-side features.
+    <section id="about" aria-labelledby="about-heading">
+      <div className="wrap">
+        <div className="sec-top reveal" data-route="GET /about — 200 OK">
+          <h2 id="about-heading">About <span className="serif">me</span></h2>
+          <span className="index" aria-hidden="true">01</span>
+        </div>
+        <div className="about-grid">
+          <p className="about-statement reveal">Full stack developer building for the <span className="serif">web</span> &mdash; thoughtful, responsive applications, from the user interface through the backend.</p>
+          <div className="about-copy reveal reveal-d1">
+            <p>I&rsquo;m a <strong>Full Stack Developer</strong> working mainly with the MERN stack and Next.js. I build useful, responsive web applications with polished React and Next.js interfaces, practical APIs, and dependable server-side features.</p>
+            <p>From the first idea to deployment, I connect clean interfaces to real product workflows &mdash; authentication, dashboards, payments, and data that fits the app &mdash; then keep improving what real users experience.</p>
+            <p className="about-stack" aria-label="Core stack">
+              Next.js<b> / </b>React<b> / </b>TypeScript<b> / </b>Tailwind CSS<b> / </b>Node.js<b> / </b>Express.js<b> / </b>MongoDB<b> / </b>REST APIs
             </p>
-            <p className="mt-5 leading-8 text-black/70">
-              Before moving into web development, I worked in lead generation for 2+ years — that is where my interest in websites and programming started.
-            </p>
-            <ul className="mt-7 flex flex-wrap gap-2" aria-label="Professional specialties">
-              {["Next.js","React","TypeScript","Tailwind CSS","Node.js","Express.js","MongoDB","REST APIs"].map((skill) => (
-                <li key={skill} className="border border-black px-3.5 py-2 font-mono text-xs font-bold uppercase hover:bg-[#ff5a1f] hover:text-white">{skill}</li>
-              ))}
-            </ul>
-            <div className="mt-9 space-y-7 border-t-2 border-black pt-9">
-              <div>
-                <h3 className="flex items-center gap-2 text-lg font-black uppercase text-black"><Code2 className="size-5 text-[#ff5a1f]" aria-hidden="true" />Modern Web Development</h3>
-                <p className="mt-2 leading-8 text-black/70">I build full stack applications with Next.js, React, TypeScript, Node.js, Express, and MongoDB, connecting clean interfaces to useful backend features and APIs.</p>
-              </div>
-              <div>
-                <h3 className="flex items-center gap-2 text-lg font-black uppercase text-black"><Server className="size-5 text-[#ff5a1f]" aria-hidden="true" />Backend, APIs &amp; Databases</h3>
-                <p className="mt-2 leading-8 text-black/70">On the server side I work with REST APIs, authentication, role-based access control, MongoDB with Mongoose, and payment integration with Stripe and SSLCommerz.</p>
-              </div>
-            </div>
+          </div>
+        </div>
+
+        <div className="focus-list">
+          <article className="focus reveal">
+            <span className="no">A.</span>
+            <h3>Modern Web Development</h3>
+            <p>I build full stack applications with Next.js, React, TypeScript, Node.js, Express, and MongoDB, connecting clean interfaces to useful backend features and APIs.</p>
           </article>
-          <div className="grid content-start border-2 border-black">
-            {highlights.map(({ value, label, detail, icon: Icon }, i) => (
-              <article key={label} className={`group p-6 transition-colors hover:bg-black hover:text-white sm:p-7 ${i < highlights.length - 1 ? "border-b-2 border-black" : ""}`}>
-                <div className="flex items-start justify-between gap-3">
-                  <p className="text-3xl font-black uppercase tracking-tight sm:text-4xl">{value}</p>
-                  <ArrowUpRight className="size-5 shrink-0 text-[#ff5a1f]" aria-hidden="true" />
-                </div>
-                <h3 className="mt-3 flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest"><Icon className="size-4 text-[#ff5a1f]" aria-hidden="true" />{label}</h3>
-                <p className="mt-2 text-sm leading-6 opacity-70">{detail}</p>
+          <article className="focus reveal">
+            <span className="no">B.</span>
+            <h3>Previous Experience</h3>
+            <p>Before web development, I worked in lead generation for 2+ years at <strong>RS ZONE IT</strong> and <strong>Shakil Lead Agency</strong> &mdash; that is where my interest in websites and programming started.</p>
+          </article>
+        </div>
+
+        <div className="craft">
+          <div className="craft-head reveal">
+            <h3>Full-stack craft, <span className="serif">built with purpose</span></h3>
+            <p>A closer look at how I turn modern web technologies into useful, production-ready experiences.</p>
+          </div>
+          <div className="craft-list">
+            {craft.map((c) => (
+              <article className="craft-item reveal" key={c.no}>
+                <span className="no">{c.no}</span>
+                <h4>{c.title}</h4>
+                <p>{c.text}</p>
+                <span className="tech">{c.tech}</span>
               </article>
             ))}
           </div>
