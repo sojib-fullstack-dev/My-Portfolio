@@ -1,19 +1,14 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
+import { Archivo, Bricolage_Grotesque, JetBrains_Mono, Newsreader } from 'next/font/google';
+
+const bricolage = Bricolage_Grotesque({ variable: '--font-bricolage', subsets: ['latin'], weight: ['500', '700', '800'] });
+const archivo = Archivo({ variable: '--font-archivo', subsets: ['latin'], weight: ['400', '500', '600', '700'] });
+const newsreader = Newsreader({ variable: '--font-newsreader', subsets: ['latin'], style: ['italic'], weight: ['500', '600'] });
+const jetbrainsMono = JetBrains_Mono({ variable: '--font-jetbrains-mono', subsets: ['latin'], weight: ['500', '700'] });
 import './globals.css';
 import { Footer } from '@/components/Footer';
 import { Navbar } from '@/components/Navbar';
 import { CursorChip } from '@/components/CursorChip';
-
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin'],
-});
-
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
-});
 
 const SITE_URL = 'https://sojib-fullstack-dev.vercel.app';
 
@@ -98,7 +93,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${bricolage.variable} ${archivo.variable} ${newsreader.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <script
@@ -108,7 +103,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
         <CursorChip />
         <a
           href="#main-content"
-          className="fixed left-4 top-3 z-[100] -translate-y-20 rounded-md bg-[#ff5a1f] px-4 py-2 text-sm font-bold text-white transition-transform focus:translate-y-0"
+          className="fixed left-4 top-3 z-[100] -translate-y-20 border-2 border-black bg-[#e8490f] px-4 py-2 text-sm font-bold text-white transition-transform focus:translate-y-0"
         >
           Skip to content
         </a>

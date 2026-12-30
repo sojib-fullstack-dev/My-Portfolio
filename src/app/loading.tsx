@@ -1,20 +1,10 @@
 export default function Loading() {
   return (
-    <div className="flex min-h-[60vh] items-center justify-center px-4">
-      <div className="glass w-full max-w-sm rounded-3xl px-8 py-10 text-center">
-        <p className="text-2xl font-extrabold tracking-tight text-slate-950 dark:text-white">
-          Sojib
-          <span className="bg-gradient-to-r from-#ff5a1f to-teal-500 bg-clip-text text-transparent">
-            .dev
-          </span>
-        </p>
-        <div className="mt-5 h-1.5 overflow-hidden rounded-full bg-white/70 dark:bg-white/10">
-          <div className="h-full w-1/3 animate-[loading-slide_1.2s_ease-in-out_infinite] rounded-full bg-gradient-to-r from-[#ff5a1f] to-black motion-reduce:animate-none" />
-        </div>
-        <p className="mt-3 text-xs font-bold uppercase tracking-[0.24em] text-#ff5a1f dark:text-#ff5a1f">
-          Loading
-        </p>
-      </div>
+    <div className="wrap" style={{ padding: "110px 0", textAlign: "center" }} role="status" aria-label="Loading">
+      <p style={{ fontFamily: "var(--mono)", fontWeight: 700, letterSpacing: ".14em", textTransform: "uppercase", color: "var(--accent-dark)" }}>GET / — loading</p>
+      <p style={{ fontFamily: "var(--font-bricolage), sans-serif", fontWeight: 800, fontSize: "2rem", textTransform: "uppercase", marginTop: 16 }}>
+        Samiul Hasan <span className="serif" style={{ textTransform: "none", color: "var(--accent)" }}>Sojib</span>
+      </p>
     </div>
   );
 }
