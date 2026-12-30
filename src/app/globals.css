@@ -897,3 +897,23 @@ nav.links a:hover{transform:translateY(-2px)}
   .mobile-menu,.mobile-menu a{transition:none;transform:none}
   .mobile-menu a{opacity:1}
 }
+
+/* ============ desktop hero: portrait up beside name/copy ============ */
+.hero-grid{
+  grid-template-areas:"name portrait" "copy portrait" "copy code";
+  grid-template-rows:auto auto auto;
+  column-gap:64px;row-gap:34px;margin-top:38px;align-items:start;
+}
+.hero-name{grid-area:name;margin-top:6px;font-size:clamp(3.4rem,6.1vw,5.85rem)}
+.hero-grid .portrait{grid-area:portrait;margin-top:6px}
+.hero-copy{grid-area:copy}
+.hero-grid .code-card{grid-area:code}
+@media (max-width:980px){
+  .hero-grid{
+    grid-template-columns:1fr;
+    grid-template-areas:"name" "portrait" "copy" "code";
+    gap:44px;margin-top:34px;
+  }
+  .hero-name{margin-top:0}
+  .hero-grid .portrait{margin-top:0}
+}
