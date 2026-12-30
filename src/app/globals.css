@@ -1188,7 +1188,7 @@ html.dark .preloader{
 .problem-profile::after{
   content:"";position:absolute;z-index:-1;inset:-40% auto -40% -35%;width:34%;
   background:linear-gradient(100deg,transparent,rgba(255,255,255,.72),transparent);
-  transform:skewX(-18deg);animation:problem-profile-shine 7s ease-in-out infinite;
+  transform:skewX(-18deg);animation:problem-profile-shine 1.2s ease-in-out infinite;
 }
 .problem-profile:hover,.problem-profile:focus-visible{
   transform:translate(-2px,-2px);
@@ -1234,7 +1234,7 @@ html.dark .problem-profile-icon{border-color:#f4f6ff;box-shadow:4px 4px 0 rgba(0
   50%{box-shadow:6px 6px 0 rgba(139,92,246,.34),0 0 0 7px rgba(139,92,246,0)}
 }
 @keyframes problem-profile-shine{
-  0%,58%{left:-35%}82%,100%{left:112%}
+  0%{left:-35%}60%,100%{left:112%}
 }
 @media (max-width:560px){
   .problem-profile{width:100%;gap:10px;padding:9px 11px}
