@@ -1122,17 +1122,23 @@ html.dark .preloader{
   from{opacity:0;transform:translateY(16px) scale(.97)}
   to{opacity:1;transform:none}
 }
-.preloader-photo{position:relative;width:104px;height:104px}
+.preloader-photo{position:relative;width:128px;height:160px}
 .preloader-photo img{
-  width:104px;height:104px;object-fit:cover;border-radius:50%;
-  border:2px solid var(--ink);box-shadow:6px 6px 0 var(--accent-2);
+  display:block;width:128px;height:160px;object-fit:cover;object-position:50% 16%;
+  border-radius:999px 999px 18px 18px;
+  border:2px solid var(--ink);box-shadow:7px 7px 0 var(--accent-2);
+  background:var(--paper-2);
 }
 .preloader-ring{
-  position:absolute;inset:-9px;border-radius:50%;pointer-events:none;
+  position:absolute;inset:-9px;pointer-events:none;
+  border-radius:999px 999px 24px 24px;
   border:2px dashed var(--accent);
-  animation:preloader-spin 6s linear infinite;
+  animation:preloader-ring-pulse 1.2s ease-in-out infinite alternate;
 }
-@keyframes preloader-spin{to{transform:rotate(360deg)}}
+@keyframes preloader-ring-pulse{
+  from{opacity:.55;transform:scale(.985)}
+  to{opacity:1;transform:scale(1.015)}
+}
 .preloader-name{
   font-family:var(--font-bricolage),var(--font-archivo),sans-serif;
   font-weight:800;font-size:clamp(1.5rem,5vw,2.3rem);letter-spacing:.02em;
