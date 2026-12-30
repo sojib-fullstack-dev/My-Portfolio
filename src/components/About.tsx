@@ -1,120 +1,48 @@
 import { ArrowUpRight, Code2, Database, Layers3 } from "lucide-react"
-
 const highlights = [
-  {
-    value: "Full-Stack",
-    label: "Developer Toolkit",
-    detail: "React · Next.js · Node.js · MongoDB",
-    icon: Code2,
-  },
-  {
-    value: "15+",
-    label: "Completed Projects",
-    detail: "Modern, responsive web applications",
-    icon: Layers3,
-  },
-  {
-    value: "2+ Years",
-    label: "Lead Generation Experience",
-    detail: "RS ZONE IT · Shakil Lead Agency",
-    icon: Database,
-  },
+  { value: "Full-Stack", label: "Developer Toolkit", detail: "React · Next.js · Node.js · MongoDB", icon: Code2 },
+  { value: "15+", label: "Completed Projects", detail: "Modern, responsive web applications", icon: Layers3 },
+  { value: "2+ Years", label: "Lead Generation Experience", detail: "RS ZONE IT · Shakil Lead Agency", icon: Database },
 ]
-
 export function About() {
   return (
-    <section
-      id="about"
-      className="bg-transparent px-4 py-24 sm:px-6 sm:py-28 lg:px-8"
-      aria-labelledby="about-heading"
-    >
-      <div className="mx-auto max-w-6xl">
-        <div className="mb-10 max-w-3xl sm:mb-12">
-          <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-emerald-700 dark:text-emerald-300">
-            About Me
-          </p>
-          <h2
-            id="about-heading"
-            className="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-5xl dark:text-white"
-          >
-            Full-stack developer building for the web
-          </h2>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600 dark:text-slate-300">
-            I focus on building thoughtful, responsive web applications, from the user interface through the backend.
-          </p>
-        </div>
-
-        <div className="grid items-stretch gap-5 lg:grid-cols-[1.15fr_0.85fr] lg:gap-6">
-          <article className="glass relative overflow-hidden rounded-[2rem] p-6 sm:p-8 lg:p-10">
-            <div className="absolute -right-16 -top-16 size-44 rounded-full bg-emerald-200/35 blur-3xl dark:bg-emerald-800/10" />
-
-            <div className="relative">
-              <div className="mb-5 inline-flex size-12 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-lg shadow-emerald-600/20">
-                <Code2 className="size-6" aria-hidden="true" />
+    <section id="about" className="bg-white px-4 py-20 sm:px-6 lg:px-8" aria-labelledby="about-heading">
+      <div className="mx-auto max-w-7xl">
+        <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#ff5a1f]">GET /about — 200 OK · About Me</p>
+        <h2 id="about-heading" className="mt-3 max-w-4xl text-4xl font-black uppercase leading-[1.02] tracking-tight text-black sm:text-6xl">
+          Full-stack developer <span className="font-serif-display font-normal normal-case italic text-[#ff5a1f]">building for the web</span>
+        </h2>
+        <p className="mt-4 max-w-2xl leading-7 text-black/65">I focus on building thoughtful, responsive web applications, from the user interface through the backend.</p>
+        <div className="mt-12 grid gap-10 lg:grid-cols-[1.15fr_0.85fr]">
+          <article className="border-2 border-black bg-white p-6 shadow-[10px_10px_0_#000] sm:p-10">
+            <p className="text-lg leading-8 text-black/70 sm:text-xl sm:leading-9">
+              I&apos;m a <strong className="text-black">Full-Stack Web Developer</strong> with a few months of professional experience at Sherpur IT Center (Sep–Nov 2026). I build useful, responsive web applications with polished React and Next.js interfaces, practical APIs, and dependable server-side features.
+            </p>
+            <ul className="mt-6 flex flex-wrap gap-2" aria-label="Professional specialties">
+              {["Next.js","React","TypeScript","Tailwind CSS","Node.js","Express.js","MongoDB","REST APIs"].map((skill) => (
+                <li key={skill} className="border border-black px-3 py-1.5 font-mono text-xs font-bold uppercase hover:bg-[#ff5a1f] hover:text-white">{skill}</li>
+              ))}
+            </ul>
+            <div className="mt-8 space-y-6 border-t-2 border-black pt-8">
+              <div>
+                <h3 className="flex items-center gap-2 font-black uppercase text-black"><Code2 className="size-5 text-[#ff5a1f]" aria-hidden="true" />Modern Web Development</h3>
+                <p className="mt-2 leading-7 text-black/65">I build full-stack applications with Next.js, React, TypeScript, Node.js, Express, and MongoDB, connecting clean interfaces to useful backend features and APIs.</p>
               </div>
-
-              <p className="animate-[fade-in_700ms_ease-out] text-lg leading-8 text-slate-600 motion-reduce:animate-none sm:text-xl sm:leading-9 dark:text-slate-300">
-                I&apos;m a <strong className="font-bold text-slate-950 dark:text-white">Full-Stack Web Developer</strong> with a few months of professional experience at Sherpur IT Center (Sep–Nov 2026). I build useful, responsive web applications with polished React and Next.js interfaces, practical APIs, and dependable server-side features.
-              </p>
-
-              <ul className="mt-5 flex flex-wrap gap-2" aria-label="Professional specialties">
-                {["Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js", "Express.js", "MongoDB", "REST APIs"].map((skill) => (
-                  <li
-                    key={skill}
-                    className="rounded-full border border-emerald-100 bg-white px-3 py-1.5 text-sm font-semibold text-slate-700 shadow-sm transition-all duration-200 hover:border-emerald-300 hover:text-emerald-700 dark:border-emerald-900/60 dark:bg-slate-950 dark:text-slate-200"
-                  >
-                    {skill}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-7 space-y-5 border-t border-slate-200/80 pt-7 dark:border-slate-800">
-                <div className="flex gap-4">
-                  <span className="mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-white text-emerald-700 shadow-sm ring-1 ring-slate-200 dark:bg-slate-950 dark:text-emerald-400 dark:ring-slate-700">
-                    <Code2 className="size-4" aria-hidden="true" />
-                  </span>
-                  <div>
-                    <h3 className="font-bold text-slate-950 dark:text-white">Modern Web Development</h3>
-                    <p className="mt-1 leading-7 text-slate-600 dark:text-slate-300">
-                      I build full-stack applications with Next.js, React, TypeScript, Node.js, Express, and MongoDB, connecting clean interfaces to useful backend features and APIs.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex gap-4">
-                  <span className="mt-0.5 inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-white text-emerald-700 shadow-sm ring-1 ring-slate-200 dark:bg-slate-950 dark:text-emerald-400 dark:ring-slate-700">
-                    <Database className="size-4" aria-hidden="true" />
-                  </span>
-                  <div>
-                    <h3 className="font-bold text-slate-950 dark:text-white">Lead Generation Experience</h3>
-                    <p className="mt-1 leading-7 text-slate-600 dark:text-slate-300">
-                      Alongside development, I bring 2+ years of experience at <strong className="font-semibold text-slate-800 dark:text-slate-200">RS ZONE IT</strong> and <strong className="font-semibold text-slate-800 dark:text-slate-200">Shakil Lead Agency</strong>, with a focus on research, accurate data, and organized prospect lists.
-                    </p>
-                  </div>
-                </div>
+              <div>
+                <h3 className="flex items-center gap-2 font-black uppercase text-black"><Database className="size-5 text-[#ff5a1f]" aria-hidden="true" />Lead Generation Experience</h3>
+                <p className="mt-2 leading-7 text-black/65">Alongside development, I bring 2+ years of experience at <strong className="text-black">RS ZONE IT</strong> and <strong className="text-black">Shakil Lead Agency</strong>, with a focus on research, accurate data, and organized prospect lists.</p>
               </div>
             </div>
           </article>
-
-          <div className="grid gap-5 sm:grid-cols-3 lg:grid-cols-1">
-            {highlights.map(({ value, label, detail, icon: Icon }) => (
-              <article
-                key={label}
-                className="glass group flex min-h-44 items-start gap-4 rounded-3xl p-5 transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-lg hover:shadow-emerald-900/10 sm:flex-col lg:min-h-0 lg:flex-row lg:items-center dark:hover:border-emerald-700/70"
-              >
-                <div className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400">
-                  <Icon className="size-5" aria-hidden="true" />
+          <div className="grid content-start border-2 border-black">
+            {highlights.map(({ value, label, detail, icon: Icon }, i) => (
+              <article key={label} className={`group p-6 transition-colors hover:bg-black hover:text-white ${i < highlights.length - 1 ? "border-b-2 border-black" : ""}`}>
+                <div className="flex items-start justify-between">
+                  <p className="text-4xl font-black uppercase tracking-tight">{value}</p>
+                  <ArrowUpRight className="size-5 text-[#ff5a1f]" aria-hidden="true" />
                 </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-start justify-between gap-2">
-                    <p className="text-2xl font-extrabold tracking-tight text-slate-950 dark:text-white">
-                      {value}
-                    </p>
-                    <ArrowUpRight className="mt-1 size-4 text-slate-300 transition-colors group-hover:text-emerald-600 dark:text-slate-600 dark:group-hover:text-emerald-400" aria-hidden="true" />
-                  </div>
-                  <h3 className="mt-1 text-sm font-bold text-slate-800 dark:text-slate-200">{label}</h3>
-                  <p className="mt-1 text-sm leading-5 text-slate-500 dark:text-slate-400">{detail}</p>
-                </div>
+                <h3 className="mt-2 flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest"><Icon className="size-4 text-[#ff5a1f]" aria-hidden="true" />{label}</h3>
+                <p className="mt-1 text-sm opacity-60">{detail}</p>
               </article>
             ))}
           </div>

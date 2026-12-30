@@ -61,62 +61,30 @@ const socialLinks = [
 
 ]
 
+
 export function Contact() {
   return (
-    <section
-      id="contact"
-      className="bg-transparent px-4 py-24 sm:px-6 sm:py-28 lg:px-8"
-      aria-labelledby="contact-heading"
-    >
-      <div className="glass relative isolate mx-auto max-w-6xl overflow-hidden rounded-[2rem] px-6 py-12 text-slate-950 sm:px-12 sm:py-16 lg:px-16 dark:text-white">
-        <div className="pointer-events-none absolute -right-24 -top-32 z-0 size-96 rounded-full bg-emerald-200/40 blur-[100px] dark:bg-emerald-500/15" />
-        <div className="pointer-events-none absolute -bottom-48 left-1/4 z-0 size-96 rounded-full bg-teal-200/30 blur-[100px] dark:bg-teal-500/10" />
-        <div className="relative z-10 text-center">
-          <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-emerald-700 dark:text-emerald-300">
-            Contact
-          </p>
-          <h2 id="contact-heading" className="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-5xl dark:text-white">
-            Let&apos;s Build Something Together
-          </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-slate-600 dark:text-slate-300">
-            Have a project, collaboration, or opportunity in mind? Let&apos;s connect.
-          </p>
-        </div>
-
-        <div className="relative z-10 mt-10 grid gap-4 md:grid-cols-3">
+    <section id="contact" className="border-t-2 border-black bg-[#ff5a1f] px-4 py-20 text-white sm:px-6 lg:px-8" aria-labelledby="contact-heading">
+      <div className="mx-auto max-w-7xl">
+        <p className="font-mono text-xs font-bold uppercase tracking-[0.2em]">POST /contact — 201 Created · Contact</p>
+        <h2 id="contact-heading" className="mt-3 max-w-4xl text-4xl font-black uppercase leading-[1.02] tracking-tight sm:text-6xl">Let&apos;s Build <span className="font-serif-display font-normal normal-case italic">Something Together</span></h2>
+        <p className="mt-4 max-w-2xl leading-7 text-white/85">Have a project, collaboration, or opportunity in mind? Let&apos;s connect.</p>
+        <div className="mt-12 grid gap-5 md:grid-cols-3">
           {contactItems.map(({ label, value, href, icon: Icon }) => (
-            <a
-              key={label}
-              href={href}
-              className="group flex items-center gap-4 rounded-2xl border border-white/70 bg-white/65 p-5 text-left shadow-sm backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-300 hover:bg-white/85 hover:shadow-lg hover:shadow-emerald-900/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:border-white/10 dark:bg-white/[0.06] dark:hover:border-emerald-300/50 dark:hover:bg-white/10 dark:hover:shadow-black/10 dark:focus-visible:outline-emerald-300"
-              aria-label={`${label}: ${value}`}
-            >
-              <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 transition-colors group-hover:bg-emerald-600 group-hover:text-white dark:bg-emerald-300/10 dark:text-emerald-300 dark:group-hover:bg-emerald-400 dark:group-hover:text-emerald-950">
-                <Icon className="size-5" aria-hidden="true" />
-              </span>
+            <a key={label} href={href} aria-label={`${label}: ${value}`} className="group flex items-center gap-4 border-2 border-black bg-white p-5 text-left text-black shadow-[7px_7px_0_#000] transition-transform hover:-translate-y-1">
+              <span className="inline-flex size-12 shrink-0 items-center justify-center bg-black text-white group-hover:bg-[#ff5a1f]"><Icon className="size-5" aria-hidden="true" /></span>
               <span className="min-w-0">
-                <span className="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">{label}</span>
-                <span className="mt-1 block break-all text-sm font-bold text-slate-900 sm:text-base dark:text-white">{value}</span>
+                <span className="block font-mono text-[11px] font-bold uppercase tracking-widest text-black/50">{label}</span>
+                <span className="mt-1 block break-all text-sm font-black sm:text-base">{value}</span>
               </span>
             </a>
           ))}
         </div>
-
-        <div className="relative z-10 mt-8 flex flex-col items-center">
-          <p className="mb-4 text-sm font-semibold text-slate-500 dark:text-slate-400">Connect with me</p>
-          <div className="flex flex-wrap justify-center gap-3" aria-label="Social media links">
+        <div className="mt-12 flex flex-wrap items-center gap-4">
+          <p className="font-mono text-xs font-bold uppercase tracking-widest">Connect with me</p>
+          <div className="flex flex-wrap gap-3" aria-label="Social media links">
             {socialLinks.map(({ label, href, icon: Icon }) => (
-              <a
-                key={label}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={label}
-                title={label}
-                className="inline-flex size-12 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-600 hover:bg-emerald-600 hover:text-white hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-200 dark:hover:border-emerald-300 dark:hover:bg-emerald-400 dark:hover:text-emerald-950 dark:focus-visible:outline-emerald-300"
-              >
-                <Icon className="size-[19px]" />
-              </a>
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label} className="inline-flex size-12 items-center justify-center border-2 border-black bg-white text-black shadow-[4px_4px_0_#000] transition-transform hover:-translate-y-0.5 hover:bg-black hover:text-white"><Icon className="size-[19px]" /></a>
             ))}
           </div>
         </div>

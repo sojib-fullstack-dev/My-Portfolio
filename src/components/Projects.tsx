@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import * as React from "react"
-import { ChevronDown, ExternalLink, GitBranch, Layers3, X } from "lucide-react"
+import { ExternalLink, GitBranch, Layers3, X } from "lucide-react"
 
 interface Project {
   name: string
@@ -271,266 +271,109 @@ const projects: Project[] = [
   },
 ]
 
+
+function domainOf(url: string) {
+  try { return new URL(url).hostname } catch { return url }
+}
+
 function ProjectPreview({ project }: { project: Project }) {
   const [imageFailed, setImageFailed] = React.useState(false)
-
-  if (imageFailed) {
-    return (
-      <div
-        role="img"
-        aria-label={`${project.name} project preview placeholder using ${project.tech.join(", ")}`}
-        className="relative flex aspect-[18/10] items-center justify-center overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-emerald-950 px-6 text-center"
-      >
-        <div className="absolute -right-16 -top-16 size-44 rounded-full bg-emerald-400/10 blur-3xl" />
-        <div className="absolute -bottom-20 -left-16 size-48 rounded-full bg-sky-400/10 blur-3xl" />
-        <div className="relative max-w-xs">
-          <div className="mx-auto mb-3 inline-flex size-10 items-center justify-center rounded-xl border border-white/10 bg-white/10 text-emerald-300">
-            <Layers3 className="size-5" aria-hidden="true" />
-          </div>
-          <p className="text-xl font-bold tracking-tight text-white">{project.name}</p>
-          <p className="mt-2 text-xs font-medium text-slate-300">{project.tech.join(" · ")}</p>
-        </div>
-      </div>
-    )
-  }
-
   return (
-    <div className="relative aspect-[18/10] overflow-hidden bg-slate-100 dark:bg-slate-800">
-      <Image
-        src={`/assets/${project.imageName}`}
-        alt={`${project.name} project screenshot`}
-        fill
-        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-        className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-        onError={() => setImageFailed(true)}
-      />
+    <div className="border-b-2 border-black">
+      <div className="flex items-center gap-2 border-b border-black/15 bg-white px-3 py-2">
+        <span className="size-2.5 rounded-full bg-[#ff5a1f]" aria-hidden="true" />
+        <span className="size-2.5 rounded-full bg-black/25" aria-hidden="true" />
+        <span className="size-2.5 rounded-full bg-black/25" aria-hidden="true" />
+        <span className="ml-2 truncate font-mono text-[11px] text-black/55">https://{domainOf(project.live)}</span>
+      </div>
+      {imageFailed ? (
+        <div role="img" aria-label={`${project.name} project preview placeholder using ${project.tech.join(", ")}`} className="flex aspect-[18/10] items-center justify-center bg-black px-6 text-center text-white">
+          <div>
+            <Layers3 className="mx-auto mb-3 size-8 text-[#ff5a1f]" aria-hidden="true" />
+            <p className="text-xl font-black uppercase">{project.name}</p>
+            <p className="mt-2 font-mono text-xs text-white/60">{project.tech.join(" · ")}</p>
+          </div>
+        </div>
+      ) : (
+        <div className="relative aspect-[18/10] overflow-hidden bg-black/5">
+          <Image src={`/assets/${project.imageName}`} alt={`${project.name} project screenshot`} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" onError={() => setImageFailed(true)} />
+        </div>
+      )}
     </div>
   )
 }
 
 export function Projects() {
-  const [showMore, setShowMore] = React.useState(false)
   const [selectedProject, setSelectedProject] = React.useState<Project | null>(null)
-  const [expandedDescriptions, setExpandedDescriptions] = React.useState<string[]>([])
-  const [expandedTechStacks, setExpandedTechStacks] = React.useState<string[]>([])
-
   React.useEffect(() => {
     if (!selectedProject) return
-
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setSelectedProject(null)
-    }
-
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setSelectedProject(null) }
     document.body.style.overflow = "hidden"
     window.addEventListener("keydown", closeOnEscape)
-
-    return () => {
-      document.body.style.overflow = ""
-      window.removeEventListener("keydown", closeOnEscape)
-    }
+    return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", closeOnEscape) }
   }, [selectedProject])
 
-  const visibleProjects = showMore ? projects : projects.slice(0, 4)
-
   return (
-    <section
-      id="projects"
-      className="bg-gradient-to-r from-emerald-50/50 via-white/20 to-sky-50/50 px-4 py-24 sm:px-6 sm:py-28 lg:px-8 dark:from-emerald-950/20 dark:via-white/[0.01] dark:to-sky-950/20"
-      aria-labelledby="projects-heading"
-    >
-      <div className="mx-auto max-w-6xl">
-        <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-emerald-700 dark:text-emerald-300">
-          Web Development Projects
-        </p>
-        <div className="mb-10 max-w-3xl sm:mb-12">
-          <h2 id="projects-heading" className="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-5xl dark:text-white">
-            Featured Projects
-          </h2>
-          <p className="mt-4 max-w-2xl leading-7 text-slate-600 dark:text-slate-300">
-            Selected web projects and experiments with live demos and source code.
-          </p>
-        </div>
+    <section id="projects" className="bg-white px-4 py-20 sm:px-6 lg:px-8" aria-labelledby="projects-heading">
+      <div className="mx-auto max-w-7xl">
+        <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#ff5a1f]">GET /projects — 200 OK · Web Development Projects</p>
+        <h2 id="projects-heading" className="mt-3 text-4xl font-black uppercase tracking-tight text-black sm:text-6xl">Featured <span className="font-serif-display font-normal normal-case italic text-[#ff5a1f]">Projects</span></h2>
+        <p className="mt-4 max-w-2xl leading-7 text-black/65">Selected web projects and experiments with live demos and source code.</p>
 
-        <div id="projects-grid" className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {visibleProjects.map((project) => (
-            <article
-              key={project.name}
-              className="glass group flex h-full flex-col overflow-hidden rounded-[1.75rem] transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-xl hover:shadow-slate-900/10 dark:hover:border-emerald-700/70"
-            >
+        <div id="projects-grid" className="mt-12 grid gap-8 md:grid-cols-2">
+          {projects.map((project, index) => (
+            <article key={project.name} className="group flex h-full flex-col border-2 border-black bg-white shadow-[8px_8px_0_#000] transition-transform hover:-translate-y-1">
               <ProjectPreview project={project} />
-
-              <div className="flex h-full flex-col p-5 sm:px-6 sm:py-5">
-                <h3 className="text-xl font-bold text-slate-950 dark:text-white">{project.name}</h3>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setExpandedDescriptions((current) =>
-                      current.includes(project.name)
-                        ? current.filter((name) => name !== project.name)
-                        : [...current, project.name],
-                    )
-                  }
-                  aria-expanded={expandedDescriptions.includes(project.name)}
-                  className={`mt-3 min-h-10 w-full cursor-pointer text-left text-sm leading-6 text-slate-600 dark:text-slate-300 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 ${
-                    expandedDescriptions.includes(project.name) ? "" : "line-clamp-3"
-                  }`}
-                >
-                  {project.description}
-                </button>
-
-                <ul className="mt-4 flex flex-wrap gap-2" aria-label={`${project.name} technologies`}>
-                  {project.tech
-                    .slice(
-                      0,
-                      expandedTechStacks.includes(project.name) ? project.tech.length : 3,
-                    )
-                    .map((tech) => (
-                    <li key={tech} className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                      {tech}
-                    </li>
+              <div className="flex h-full flex-col p-6">
+                <div className="flex items-start justify-between gap-3">
+                  <h3 className="text-2xl font-black uppercase tracking-tight text-black">{project.name}</h3>
+                  <span className="font-mono text-sm font-black text-[#ff5a1f]">{String(index + 1).padStart(2, "0")}</span>
+                </div>
+                <p className="mt-3 line-clamp-3 text-sm leading-6 text-black/65">{project.description}</p>
+                <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={`${project.name} technologies`}>
+                  {project.tech.map((tech) => (
+                    <li key={tech} className="border border-black/25 px-2 py-1 font-mono text-[10px] font-bold uppercase text-black/70">{tech}</li>
                   ))}
-                  {project.tech.length > 3 && (
-                    <li className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-500 dark:bg-slate-800 dark:text-slate-400">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setExpandedTechStacks((current) =>
-                            current.includes(project.name)
-                              ? current.filter((name) => name !== project.name)
-                              : [...current, project.name],
-                          )
-                        }
-                        aria-expanded={expandedTechStacks.includes(project.name)}
-                        className="cursor-pointer focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
-                      >
-                        {expandedTechStacks.includes(project.name)
-                          ? "Show less"
-                          : `+${project.tech.length - 3} more`}
-                      </button>
-                    </li>
-                  )}
                 </ul>
-
-                <div className="mt-auto grid grid-cols-2 gap-2 pt-5">
-                  <a
-                    href={project.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 px-3 text-sm font-bold text-white shadow-md shadow-emerald-600/25 transition-all hover:-translate-y-0.5 hover:from-emerald-600 hover:to-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
-                  >
-                    <ExternalLink className="size-4" aria-hidden="true" />
-                    Live Demo
-                  </a>
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-slate-200 px-3 text-sm font-bold text-slate-700 transition-colors hover:border-slate-400 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:border-slate-500 dark:hover:bg-slate-800"
-                  >
-                    <GitBranch className="size-4" aria-hidden="true" />
-                    GitHub
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedProject(project)}
-                    className="col-span-2 inline-flex h-10 items-center justify-center rounded-lg border border-emerald-600 px-3 text-sm font-bold text-emerald-700 transition-colors hover:bg-emerald-50 dark:text-emerald-400 dark:hover:bg-emerald-950/40"
-                  >
-                    View Details
-                  </button>
+                <div className="mt-auto grid grid-cols-3 gap-2 pt-6 max-sm:grid-cols-1">
+                  <a href={project.live} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center justify-center gap-2 bg-[#ff5a1f] px-3 text-sm font-black uppercase text-white shadow-[4px_4px_0_#000]"><ExternalLink className="size-4" aria-hidden="true" />Live Demo</a>
+                  <a href={project.github} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center justify-center gap-2 border-2 border-black px-3 text-sm font-black uppercase text-black hover:bg-black hover:text-white"><GitBranch className="size-4" aria-hidden="true" />GitHub</a>
+                  <button type="button" onClick={() => setSelectedProject(project)} className="inline-flex h-11 items-center justify-center border-2 border-black px-3 text-sm font-black uppercase text-black hover:bg-black hover:text-white">Details</button>
                 </div>
               </div>
             </article>
           ))}
         </div>
-
-        <div className="mt-8 text-center">
-          <button
-            type="button"
-            onClick={() => setShowMore((current) => !current)}
-            className="glass inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-bold text-slate-800 transition-all hover:-translate-y-0.5 hover:border-emerald-400 hover:text-emerald-700 dark:text-slate-200 dark:hover:border-emerald-500 dark:hover:text-emerald-400"
-            aria-expanded={showMore}
-            aria-controls="projects-grid"
-          >
-            {showMore ? "Show Less" : "View All Projects"}
-            <ChevronDown className={`size-4 transition-transform ${showMore ? "rotate-180" : ""}`} aria-hidden="true" />
-          </button>
-        </div>
       </div>
 
       {selectedProject && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm"
-          role="presentation"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) setSelectedProject(null)
-          }}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="project-modal-title"
-            className="glass relative max-h-[calc(100vh-2rem)] w-full max-w-2xl overflow-y-auto rounded-3xl shadow-2xl"
-          >
-            <button
-              type="button"
-              onClick={() => setSelectedProject(null)}
-              className="absolute right-4 top-4 z-10 inline-flex size-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 shadow-sm transition-colors hover:text-slate-950 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-white"
-              aria-label="Close project details"
-            >
-              <X className="size-5" aria-hidden="true" />
-            </button>
-
-            <div className="border-b border-slate-100 p-6 pr-16 sm:p-7 dark:border-slate-800">
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-emerald-600 dark:text-emerald-400">Project Details</p>
-              <h3 id="project-modal-title" className="mt-2 text-2xl font-extrabold text-slate-950 dark:text-white">
-                {selectedProject.name}
-              </h3>
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4" role="presentation" onMouseDown={(e) => { if (e.target === e.currentTarget) setSelectedProject(null) }}>
+          <div role="dialog" aria-modal="true" aria-labelledby="project-modal-title" className="relative max-h-[calc(100vh-2rem)] w-full max-w-2xl overflow-y-auto border-2 border-black bg-white shadow-[10px_10px_0_#ff5a1f]">
+            <button type="button" onClick={() => setSelectedProject(null)} className="absolute right-4 top-4 z-10 inline-flex size-10 items-center justify-center border-2 border-black bg-white text-black hover:bg-black hover:text-white" aria-label="Close project details"><X className="size-5" aria-hidden="true" /></button>
+            <div className="border-b-2 border-black p-6 pr-16 sm:p-7">
+              <p className="font-mono text-xs font-bold uppercase tracking-widest text-[#ff5a1f]">Project Details</p>
+              <h3 id="project-modal-title" className="mt-2 text-3xl font-black uppercase text-black">{selectedProject.name}</h3>
             </div>
-
             <div className="grid gap-6 p-6 sm:p-7">
               <section aria-labelledby="overview-heading">
-                <h4 id="overview-heading" className="text-sm font-bold text-slate-950 dark:text-white">Overview</h4>
-                <p className="mt-2 leading-7 text-slate-600 dark:text-slate-300">{selectedProject.description}</p>
+                <h4 id="overview-heading" className="font-black uppercase text-black">Overview</h4>
+                <p className="mt-2 leading-7 text-black/65">{selectedProject.description}</p>
               </section>
-
               <section aria-labelledby="stack-heading">
-                <h4 id="stack-heading" className="text-sm font-bold text-slate-950 dark:text-white">Tech Stack</h4>
-                <ul className="mt-3 flex flex-wrap gap-2">
-                  {selectedProject.tech.map((tech) => (
-                    <li key={tech} className="rounded-full bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
-                      {tech}
-                    </li>
-                  ))}
-                </ul>
+                <h4 id="stack-heading" className="font-black uppercase text-black">Tech Stack</h4>
+                <ul className="mt-3 flex flex-wrap gap-1.5">{selectedProject.tech.map((tech) => (<li key={tech} className="border border-black/25 px-2.5 py-1 font-mono text-[11px] font-bold uppercase">{tech}</li>))}</ul>
               </section>
-
               <section aria-labelledby="features-heading">
-                <h4 id="features-heading" className="text-sm font-bold text-slate-950 dark:text-white">Features</h4>
-                <ul className="mt-2 list-inside list-disc space-y-1 text-sm leading-6 marker:text-emerald-600 dark:text-slate-300 dark:marker:text-emerald-400">
-                  {selectedProject.features.map((feature) => (
-                    <li key={feature}>{feature}</li>
-                  ))}
-                </ul>
+                <h4 id="features-heading" className="font-black uppercase text-black">Features</h4>
+                <ul className="mt-2 list-inside list-disc space-y-1 text-sm leading-6 text-black/65 marker:text-[#ff5a1f]">{selectedProject.features.map((f) => (<li key={f}>{f}</li>))}</ul>
               </section>
-
               <section aria-labelledby="improvements-heading">
-                <h4 id="improvements-heading" className="text-sm font-bold text-slate-950 dark:text-white">Potential Improvements</h4>
-                <ul className="mt-2 list-inside list-disc space-y-1 text-sm leading-6 marker:text-emerald-600 dark:text-slate-300 dark:marker:text-emerald-400">
-                  {selectedProject.improvements.map((improvement) => (
-                    <li key={improvement}>{improvement}</li>
-                  ))}
-                </ul>
+                <h4 id="improvements-heading" className="font-black uppercase text-black">Potential Improvements</h4>
+                <ul className="mt-2 list-inside list-disc space-y-1 text-sm leading-6 text-black/65 marker:text-[#ff5a1f]">{selectedProject.improvements.map((f) => (<li key={f}>{f}</li>))}</ul>
               </section>
-
-              <section className="grid gap-3 border-t border-slate-100 pt-6 sm:grid-cols-2 dark:border-slate-800" aria-label="Project links">
-                <a href={selectedProject.live} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 text-sm font-bold text-white transition-colors hover:bg-emerald-700">
-                  <ExternalLink className="size-4" aria-hidden="true" />
-                  Live URL
-                </a>
-                <a href={selectedProject.github} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-slate-200 px-4 text-sm font-bold text-slate-700 transition-colors hover:border-slate-400 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800">
-                  <GitBranch className="size-4" aria-hidden="true" />
-                  GitHub URL
-                </a>
+              <section className="grid gap-3 border-t-2 border-black pt-6 sm:grid-cols-2" aria-label="Project links">
+                <a href={selectedProject.live} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center justify-center gap-2 bg-[#ff5a1f] px-4 text-sm font-black uppercase text-white shadow-[4px_4px_0_#000]"><ExternalLink className="size-4" aria-hidden="true" />Live URL</a>
+                <a href={selectedProject.github} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center justify-center gap-2 border-2 border-black px-4 text-sm font-black uppercase text-black hover:bg-black hover:text-white"><GitBranch className="size-4" aria-hidden="true" />GitHub URL</a>
               </section>
             </div>
           </div>

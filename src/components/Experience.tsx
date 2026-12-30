@@ -80,162 +80,61 @@ const projects = [
   },
 ]
 
+
 export function Experience() {
   return (
-    <section
-      id="experience"
-      className="bg-gradient-to-r from-emerald-50/50 via-white/20 to-sky-50/50 px-4 py-24 sm:px-6 sm:py-28 lg:px-8 dark:from-emerald-950/20 dark:via-white/[0.01] dark:to-sky-950/20"
-      aria-labelledby="experience-heading"
-    >
-      <div className="mx-auto max-w-6xl">
-        <div className="mb-10 max-w-3xl sm:mb-12">
-          <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-emerald-700 dark:text-emerald-300">
-            Experience
-          </p>
-          <h2
-            id="experience-heading"
-            className="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-5xl dark:text-white"
-          >
-            Professional Experience
-          </h2>
-        </div>
+    <section id="experience" className="border-y-2 border-black bg-white px-4 py-20 sm:px-6 lg:px-8" aria-labelledby="experience-heading">
+      <div className="mx-auto max-w-7xl">
+        <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#ff5a1f]">GET /experience — 200 OK · Experience</p>
+        <h2 id="experience-heading" className="mt-3 text-4xl font-black uppercase tracking-tight text-black sm:text-6xl">Professional <span className="font-serif-display font-normal normal-case italic text-[#ff5a1f]">Experience</span></h2>
 
-        <article className="glass relative mb-6 overflow-hidden rounded-[2rem] p-6 sm:p-8 lg:p-9">
-          <div className="absolute -right-16 -top-20 size-56 rounded-full bg-teal-200/30 blur-3xl dark:bg-teal-800/15" />
-          <div className="relative">
-            <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-start gap-4">
-                <div className="inline-flex size-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-lg shadow-emerald-600/20 dark:from-emerald-400 dark:to-teal-500 dark:text-emerald-950">
-                  <BriefcaseBusiness className="size-6" aria-hidden="true" />
-                </div>
-                <div>
-                  <p className="text-sm font-bold uppercase tracking-[0.16em] text-emerald-700 dark:text-emerald-400">
-                    Full-Stack Web Developer
-                  </p>
-                  <h3 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl dark:text-white">
-                    Sherpur IT Center
-                  </h3>
-                </div>
-              </div>
-              <div className="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-200/80 bg-white/75 px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-200">
-                <CalendarDays className="size-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-                <span>Sep 2026 – Nov 2026</span>
-              </div>
-            </div>
-            <p className="mt-6 max-w-4xl border-t border-slate-200/70 pt-5 leading-7 text-slate-600 dark:border-white/10 dark:text-slate-300">
-              Focused mainly on frontend development, creating responsive, user-friendly interfaces with React and Next.js. I also refined layouts and interactions, and connected the frontend to backend APIs when needed.
-            </p>
-            <ul className="mt-5 flex flex-wrap gap-2.5" aria-label="Full-stack development skills">
+        <article className="mt-12 grid gap-6 border-t-2 border-black py-10 lg:grid-cols-[0.9fr_1.1fr]">
+          <div>
+            <p className="font-mono text-xs font-bold uppercase tracking-widest text-[#ff5a1f]">01 — Full-Stack Web Developer</p>
+            <h3 className="mt-2 text-3xl font-black uppercase text-black sm:text-4xl">Sherpur IT Center</h3>
+            <p className="mt-3 inline-flex items-center gap-2 border border-black px-3 py-1.5 font-mono text-xs font-bold uppercase"><CalendarDays className="size-4 text-[#ff5a1f]" aria-hidden="true" />Sep 2026 – Nov 2026</p>
+          </div>
+          <div>
+            <p className="leading-7 text-black/65">Focused mainly on frontend development, creating responsive, user-friendly interfaces with React and Next.js. I also refined layouts and interactions, and connected the frontend to backend APIs when needed.</p>
+            <ul className="mt-5 flex flex-wrap gap-2" aria-label="Full-stack development skills">
               {fullStackSkills.map(({ label, icon: Icon }) => (
-                <li
-                  key={label}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/75 px-3.5 py-2 text-sm font-semibold text-slate-700 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-200"
-                >
-                  <Icon className="size-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-                  {label}
-                </li>
+                <li key={label} className="inline-flex items-center gap-2 border border-black px-3 py-1.5 font-mono text-xs font-bold uppercase hover:bg-black hover:text-white"><Icon className="size-4 text-[#ff5a1f]" aria-hidden="true" />{label}</li>
               ))}
             </ul>
           </div>
         </article>
 
-        <article className="glass relative overflow-hidden rounded-[2rem] p-6 sm:p-8 lg:p-10">
-          <div className="absolute -right-20 -top-20 size-48 rounded-full bg-emerald-200/30 blur-3xl dark:bg-emerald-800/10" />
-
-          <div className="relative grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:items-start">
-            <div>
-              <div className="mb-5 inline-flex size-12 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-lg shadow-emerald-600/20">
-                <BriefcaseBusiness className="size-6" aria-hidden="true" />
-              </div>
-              <p className="text-sm font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-                Professional Experience
-              </p>
-              <h3 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl dark:text-white">
-                2+ Years of Experience
-              </h3>
-              <p className="mt-3 font-medium text-slate-600 dark:text-slate-300">
-                Lead Generation &amp; Data Management
-              </p>
-            </div>
-
-            <div>
-              <p className="max-w-2xl leading-7 text-slate-600 dark:text-slate-300">
-                Experienced in building reliable prospect lists and maintaining
-                organized data for B2B outreach. Skilled at researching potential
-                leads, finding decision-maker contact information, qualifying prospects,
-                and delivering accurate, spreadsheet-ready records.
-              </p>
-
-              <div className="mt-6 flex flex-wrap gap-2.5" aria-label="Professional skills">
-                {expertise.map(({ label, icon: Icon }) => (
-                  <span
-                    key={label}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/75 px-3.5 py-2 text-sm font-semibold text-slate-700 shadow-sm backdrop-blur-md dark:border-white/10 dark:bg-white/[0.06] dark:text-slate-200"
-                  >
-                    <Icon className="size-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-                    {label}
-                  </span>
-                ))}
-              </div>
+        <article className="grid gap-6 border-t-2 border-black py-10 lg:grid-cols-[0.9fr_1.1fr]">
+          <div>
+            <p className="font-mono text-xs font-bold uppercase tracking-widest text-[#ff5a1f]">02 — Professional Experience</p>
+            <h3 className="mt-2 text-3xl font-black uppercase text-black sm:text-4xl">2+ Years of Experience</h3>
+            <p className="mt-3 font-mono text-xs font-bold uppercase tracking-widest text-black/60">Lead Generation &amp; Data Management</p>
+          </div>
+          <div>
+            <p className="leading-7 text-black/65">Experienced in building reliable prospect lists and maintaining organized data for B2B outreach. Skilled at researching potential leads, finding decision-maker contact information, qualifying prospects, and delivering accurate, spreadsheet-ready records.</p>
+            <div className="mt-5 flex flex-wrap gap-2" aria-label="Professional skills">
+              {expertise.map(({ label, icon: Icon }) => (
+                <span key={label} className="inline-flex items-center gap-2 border border-black px-3 py-1.5 font-mono text-xs font-bold uppercase hover:bg-black hover:text-white"><Icon className="size-4 text-[#ff5a1f]" aria-hidden="true" />{label}</span>
+              ))}
             </div>
           </div>
         </article>
 
-
-
-        <div className="mt-14">
-          <div className="mb-7 flex items-end justify-between gap-4">
-            <div>
-             
-              <h3 className="mt-2 text-2xl font-bold text-slate-950 sm:text-3xl dark:text-white">
-                Lead Generation Projects
-              </h3>
-            </div>
-          </div>
-
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="border-t-2 border-black pt-12">
+          <h3 className="text-3xl font-black uppercase text-black">Lead Generation <span className="font-serif-display font-normal normal-case italic text-[#ff5a1f]">Projects</span></h3>
+          <div className="mt-8 grid border-2 border-black md:grid-cols-3">
             {projects.map((project, index) => (
-              <article
-                key={project.title}
-                className="glass group flex min-h-72 flex-col rounded-3xl p-6 transition-all duration-300 motion-reduce:transition-none hover:-translate-y-1 hover:border-emerald-300 hover:shadow-xl hover:shadow-emerald-900/10 dark:hover:border-emerald-700/70 dark:hover:shadow-black/30"
-              >
-                <div className="mb-5 flex items-center justify-between">
-                  <div className="inline-flex size-10 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400">
-                    <Table2 className="size-5" aria-hidden="true" />
-                  </div>
-                  <span className="text-sm font-bold text-slate-300 dark:text-slate-600">
-                    0{index + 1}
-                  </span>
+              <article key={project.title} className={`flex flex-col p-6 transition-colors hover:bg-black hover:text-white ${index < projects.length - 1 ? "max-md:border-b-2 md:border-r-2 border-black" : ""}`}>
+                <div className="flex items-center justify-between">
+                  <Table2 className="size-6 text-[#ff5a1f]" aria-hidden="true" />
+                  <span className="font-mono text-sm font-black opacity-40">0{index + 1}</span>
                 </div>
-
-                <h4 className="text-xl font-bold text-slate-950 dark:text-white">
-                  {project.title}
-                </h4>
-                <p className="mt-3 flex-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
-                  {project.description}
-                </p>
-
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {project.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600 dark:bg-slate-800 dark:text-slate-300"
-                    >
-                      {skill}
-                    </span>
-                  ))}
+                <h4 className="mt-5 text-xl font-black uppercase leading-tight">{project.title}</h4>
+                <p className="mt-3 flex-1 text-sm leading-6 opacity-70">{project.description}</p>
+                <div className="mt-5 flex flex-wrap gap-1.5">
+                  {project.skills.map((skill) => (<span key={skill} className="border border-current/30 px-2 py-1 font-mono text-[10px] font-bold uppercase">{skill}</span>))}
                 </div>
-
-                <a
-                  href={project.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`View ${project.title} in Google Sheets`}
-                  className="mt-6 inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 px-4 text-sm font-bold text-white shadow-md shadow-emerald-600/25 transition-all duration-200 hover:-translate-y-0.5 hover:from-emerald-600 hover:to-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:from-emerald-400 dark:to-teal-500 dark:text-emerald-950 dark:hover:from-emerald-300 dark:hover:to-teal-400"
-                >
-                  View Project
-                  <ExternalLink className="size-4" aria-hidden="true" />
-                </a>
+                <a href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.title} in Google Sheets`} className="mt-6 inline-flex h-11 items-center justify-center gap-2 bg-[#ff5a1f] px-4 text-sm font-black uppercase text-white shadow-[4px_4px_0_rgba(0,0,0,0.85)]">View Project<ExternalLink className="size-4" aria-hidden="true" /></a>
               </article>
             ))}
           </div>

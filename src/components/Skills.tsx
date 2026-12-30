@@ -20,8 +20,6 @@ const skillGroups = [
     title: "Frontend",
     description: "Interfaces & user experiences",
     icon: Component,
-    accent: "text-sky-600 dark:text-sky-400",
-    accentBg: "bg-sky-50 dark:bg-sky-950/40",
     skills: [
       { name: "HTML5", icon: Code2 },
       { name: "CSS3", icon: Braces },
@@ -36,8 +34,6 @@ const skillGroups = [
     title: "Backend",
     description: "Servers, APIs & access control",
     icon: Server,
-    accent: "text-emerald-600 dark:text-emerald-400",
-    accentBg: "bg-emerald-50 dark:bg-emerald-950/40",
     skills: [
       { name: "Node.js", icon: SquareTerminal },
       { name: "Express.js", icon: Network },
@@ -50,8 +46,6 @@ const skillGroups = [
     title: "Database & Payments",
     description: "Data storage and transactions",
     icon: Database,
-    accent: "text-violet-600 dark:text-violet-400",
-    accentBg: "bg-violet-50 dark:bg-violet-950/40",
     skills: [
       { name: "MongoDB", icon: Database },
       { name: "Mongoose", icon: Database },
@@ -63,8 +57,6 @@ const skillGroups = [
     title: "Tools",
     description: "Version control & AI workflows",
     icon: GitBranch,
-    accent: "text-amber-600 dark:text-amber-400",
-    accentBg: "bg-amber-50 dark:bg-amber-950/40",
     skills: [
       { name: "Git", icon: GitBranch },
       { name: "GitHub", icon: GitBranch },
@@ -94,96 +86,50 @@ const leadGenerationSkills = [
   "Google Sheets",
 ]
 
+
 export function Skills() {
   return (
-    <section
-      id="skills"
-      className="bg-transparent px-4 py-24 sm:px-6 sm:py-28 lg:px-8"
-      aria-labelledby="skills-heading"
-    >
-      <div className="mx-auto max-w-6xl">
-        <div className="mb-10 max-w-3xl sm:mb-12">
-          <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-emerald-700 dark:text-emerald-300">
-            Technical Skills
-          </p>
-          <h2
-            id="skills-heading"
-            className="text-3xl font-extrabold tracking-tight text-slate-950 sm:text-5xl dark:text-white"
-          >
-            Technologies I Work With
-          </h2>
-          <p className="mt-4 max-w-2xl leading-7 text-slate-600 dark:text-slate-300">
-            A practical toolkit for building modern web applications and supporting reliable data workflows.
-          </p>
-        </div>
-
-        <div className="grid gap-5 md:grid-cols-2">
-          {skillGroups.map((group) => {
+    <section id="skills" className="bg-black px-4 py-20 text-white sm:px-6 lg:px-8" aria-labelledby="skills-heading">
+      <div className="mx-auto max-w-7xl">
+        <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#ff5a1f]">GET /skills — 200 OK · Technical Skills</p>
+        <h2 id="skills-heading" className="mt-3 text-4xl font-black uppercase tracking-tight sm:text-6xl">Technologies <span className="font-serif-display font-normal normal-case italic text-[#ff5a1f]">I Work With</span></h2>
+        <p className="mt-4 max-w-2xl leading-7 text-white/60">A practical toolkit for building modern web applications and supporting reliable data workflows.</p>
+        <div className="mt-12 border-t border-white/25">
+          {skillGroups.map((group, gi) => {
             const GroupIcon = group.icon
             return (
-              <article
-                key={group.title}
-                className="glass rounded-[1.75rem] p-5 sm:p-6"
-              >
-                <div className="mb-5 flex items-start gap-3">
-                  <div className={`inline-flex size-11 shrink-0 items-center justify-center rounded-xl ${group.accentBg} ${group.accent}`}>
-                    <GroupIcon className="size-5" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-slate-950 dark:text-white">{group.title}</h3>
-                    <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">{group.description}</p>
-                  </div>
+              <article key={group.title} className="grid gap-5 border-b border-white/25 py-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+                <div>
+                  <p className="font-mono text-xs font-bold uppercase tracking-widest text-[#ff5a1f]">0{gi + 1}</p>
+                  <h3 className="mt-2 flex items-center gap-3 text-3xl font-black uppercase"><GroupIcon className="size-7 text-[#ff5a1f]" aria-hidden="true" />{group.title}</h3>
+                  <p className="mt-2 text-sm text-white/55">{group.description}</p>
                 </div>
-
-                <ul className="grid gap-2 sm:grid-cols-2">
+                <ul className="flex flex-wrap gap-2">
                   {group.skills.map(({ name, icon: SkillIcon }) => (
-                    <li
-                      key={name}
-                      className="flex min-h-12 items-center gap-3 rounded-xl border border-white/70 bg-white/60 px-3 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:border-emerald-200 hover:bg-white dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-200 dark:hover:border-emerald-700/60 dark:hover:bg-white/[0.08]"
-                    >
-                      <span className={`inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-white shadow-sm ring-1 ring-slate-200/70 ${group.accent} dark:bg-slate-900 dark:ring-slate-700`}>
-                        <SkillIcon className="size-4" aria-hidden="true" />
-                      </span>
-                      <span>{name}</span>
+                    <li key={name} className="inline-flex items-center gap-2 border border-white/30 px-3.5 py-2.5 font-mono text-xs font-bold uppercase transition-colors hover:border-[#ff5a1f] hover:bg-[#ff5a1f] hover:text-white">
+                      <SkillIcon className="size-4" aria-hidden="true" />{name}
                     </li>
                   ))}
                 </ul>
               </article>
             )
           })}
-        </div>
-
-        <div className="glass mt-10 overflow-hidden rounded-[1.75rem]">
-          <details className="group">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-5 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-500 sm:px-6 [&::-webkit-details-marker]:hidden">
-              <div className="flex items-center gap-3">
-                <div className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400">
-                  <Network className="size-5" aria-hidden="true" />
-                </div>
-                <div>
-                  <h3 className="text-left text-lg font-bold text-slate-950 dark:text-white">Lead Generation</h3>
-                  <p className="mt-0.5 text-left text-sm text-slate-500 dark:text-slate-400">
-                    Prospect research, list building &amp; data workflows
-                  </p>
-                </div>
-              </div>
-              <span className="rounded-full border border-slate-200 px-3 py-1 text-xs font-bold text-slate-600 transition-colors group-open:bg-emerald-600 group-open:text-white dark:border-slate-700 dark:text-slate-300">
-                <span className="group-open:hidden">View 17 skills</span>
-                <span className="hidden group-open:inline">Hide skills</span>
+          <details className="group border-b border-white/25 py-8">
+            <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-4 outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a1f] [&::-webkit-details-marker]:hidden">
+              <span>
+                <span className="block font-mono text-xs font-bold uppercase tracking-widest text-[#ff5a1f]">05</span>
+                <span className="mt-2 flex items-center gap-3 text-3xl font-black uppercase"><Network className="size-7 text-[#ff5a1f]" aria-hidden="true" />Lead Generation</span>
+                <span className="mt-2 block text-sm text-white/55">Prospect research, list building &amp; data workflows</span>
+              </span>
+              <span className="border border-white/40 px-4 py-2 font-mono text-xs font-bold uppercase group-open:bg-[#ff5a1f] group-open:text-white">
+                <span className="group-open:hidden">View 17 skills</span><span className="hidden group-open:inline">Hide skills</span>
               </span>
             </summary>
-            <div className="border-t border-slate-100 px-5 py-5 sm:px-6 dark:border-slate-800">
-              <ul className="flex flex-wrap gap-2" aria-label="Lead generation skills">
-                {leadGenerationSkills.map((skill) => (
-                  <li
-                    key={skill}
-                    className="rounded-full border border-emerald-100 bg-emerald-50/70 px-3 py-1.5 text-sm font-semibold text-slate-700 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-slate-200"
-                  >
-                    {skill}
-                  </li>
-                ))}
-              </ul>
-            </div>
+            <ul className="mt-6 flex flex-wrap gap-2" aria-label="Lead generation skills">
+              {leadGenerationSkills.map((skill) => (
+                <li key={skill} className="border border-white/30 px-3.5 py-2.5 font-mono text-xs font-bold uppercase transition-colors hover:border-[#ff5a1f] hover:bg-[#ff5a1f]">{skill}</li>
+              ))}
+            </ul>
           </details>
         </div>
       </div>

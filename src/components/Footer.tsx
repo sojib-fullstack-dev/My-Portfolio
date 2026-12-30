@@ -67,66 +67,34 @@ const socialLinks = [
   { label: "YouTube", href: "https://www.youtube.com/@Coding_With_Sojib", icon: YouTubeIcon },
 ]
 
+
 export function Footer() {
   const year = new Date().getFullYear()
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" })
-  }
-
+  const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" })
   return (
-    <footer className="border-t border-white/60 bg-white/40 px-4 py-12 text-slate-600 backdrop-blur-md sm:px-6 sm:py-14 lg:px-8 dark:border-white/10 dark:bg-slate-950/30 dark:text-slate-300">
-      <div className="mx-auto max-w-6xl">
-        <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_auto] md:items-start">
+    <footer className="bg-black px-4 py-14 text-white sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl">
+        <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_auto]">
           <div className="max-w-md">
-            <p className="text-2xl font-extrabold tracking-tight text-slate-950 dark:text-white">
-              Samiul Hasan Sojib<span className="text-emerald-600 dark:text-emerald-400">.</span>
-            </p>
-            <p className="mt-2 text-sm font-semibold text-slate-700 dark:text-slate-200">
-              Full-Stack Web Developer | MERN Stack
-            </p>
-            <p className="mt-3 leading-7 text-slate-600 dark:text-slate-400">
-              Focused on building responsive, user-friendly web applications with modern technologies and 2+ years of experience in lead generation and data management.
-            </p>
+            <p className="text-3xl font-black uppercase tracking-tight">Samiul Hasan Sojib<span className="text-[#ff5a1f]">.</span></p>
+            <p className="mt-2 font-mono text-xs font-bold uppercase tracking-widest text-white/60">Full-Stack Web Developer | MERN Stack</p>
+            <p className="mt-4 leading-7 text-white/60">Focused on building responsive, user-friendly web applications with modern technologies and 2+ years of experience in lead generation and data management.</p>
           </div>
-
-          <nav className="grid grid-cols-2 gap-x-8 gap-y-3 sm:gap-x-12" aria-label="Social media links">
+          <nav className="grid grid-cols-2 gap-x-12 gap-y-3" aria-label="Social media links">
             {[socialLinks.slice(0, 3), socialLinks.slice(3)].map((column, columnIndex) => (
               <div key={columnIndex} className="flex flex-col gap-3">
                 {column.map(({ label, href, icon: Icon }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={label}
-                    title={label}
-                    className="group inline-flex items-center gap-2.5 text-sm font-semibold text-slate-600 transition-colors hover:text-emerald-700 dark:text-slate-300 dark:hover:text-emerald-400"
-                  >
-                    <span className="inline-flex size-6 items-center justify-center text-slate-500 transition-colors group-hover:text-emerald-600 dark:text-slate-400 dark:group-hover:text-emerald-400">
-                      <Icon className="size-4" />
-                    </span>
-                    <span>{label === "Twitter / X" ? "X" : label}</span>
+                  <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label} className="inline-flex items-center gap-2.5 font-mono text-xs font-bold uppercase tracking-wider text-white/70 transition-colors hover:text-[#ff5a1f]">
+                    <Icon className="size-4" /><span>{label === "Twitter / X" ? "X" : label}</span>
                   </a>
                 ))}
               </div>
             ))}
           </nav>
         </div>
-
-        <div className="relative mt-10 border-t border-slate-200 pt-5 text-center dark:border-slate-800">
-          <p className="text-xs text-slate-500 sm:text-sm dark:text-slate-400">
-            © {year} Samiul Hasan Sojib. All rights reserved.
-          </p>
-          <button
-            type="button"
-            onClick={scrollToTop}
-            aria-label="Back to top"
-            title="Back to top"
-            className="mx-auto mt-5 inline-flex size-10 items-center justify-center rounded-full border border-slate-300 text-slate-600 transition-colors hover:border-emerald-500 hover:bg-emerald-600 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 sm:absolute sm:right-0 sm:top-5 sm:mt-0 dark:border-slate-700 dark:text-slate-300"
-          >
-            <ArrowUpIcon className="size-4" />
-          </button>
+        <div className="relative mt-12 border-t border-white/20 pt-6 text-center">
+          <p className="font-mono text-xs uppercase tracking-wider text-white/50">© {year} Samiul Hasan Sojib. All rights reserved.</p>
+          <button type="button" onClick={scrollToTop} aria-label="Back to top" title="Back to top" className="mx-auto mt-5 inline-flex size-11 items-center justify-center border-2 border-white text-white transition-colors hover:border-[#ff5a1f] hover:bg-[#ff5a1f] sm:absolute sm:right-0 sm:top-6 sm:mt-0"><ArrowUpIcon className="size-4" /></button>
         </div>
       </div>
     </footer>
