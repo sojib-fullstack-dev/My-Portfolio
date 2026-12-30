@@ -4,7 +4,7 @@ export function Contact() {
   return (
     <section id="contact" className="contact" aria-labelledby="contact-heading">
       <div className="wrap">
-        <div className="sec-top reveal" data-route="POST /contact — say hello">
+        <div className="sec-top reveal">
           <h2 id="contact-heading">Let&rsquo;s build<br />something <span className="serif">together</span></h2>
           <span className="index" aria-hidden="true">05</span>
         </div>

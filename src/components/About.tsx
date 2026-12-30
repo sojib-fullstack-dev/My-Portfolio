@@ -10,7 +10,7 @@ export function About() {
   return (
     <section id="about" aria-labelledby="about-heading">
       <div className="wrap">
-        <div className="sec-top reveal" data-route="GET /about — 200 OK">
+        <div className="sec-top reveal">
           <h2 id="about-heading">About <span className="serif">me</span></h2>
           <span className="index" aria-hidden="true">01</span>
         </div>

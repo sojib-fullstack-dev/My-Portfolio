@@ -2,7 +2,7 @@ export function Experience() {
   return (
     <section id="experience" aria-labelledby="experience-heading">
       <div className="wrap">
-        <div className="sec-top reveal" data-route="GET /experience — 200 OK">
+        <div className="sec-top reveal">
           <h2 id="experience-heading">Previous<br /><span className="serif">experience</span></h2>
           <span className="index" aria-hidden="true">03</span>
         </div>

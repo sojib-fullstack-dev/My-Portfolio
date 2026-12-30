@@ -326,7 +326,7 @@ export function Projects() {
   return (
     <section id="projects" className="projects" aria-labelledby="projects-heading">
       <div className="wrap">
-        <div className="sec-top reveal" data-route="GET /projects — 200 OK">
+        <div className="sec-top reveal">
           <h2 id="projects-heading">Featured<br /><span className="serif">projects</span></h2>
           <span className="index" aria-hidden="true">04</span>
         </div>

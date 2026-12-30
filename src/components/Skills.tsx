@@ -9,7 +9,7 @@ export function Skills() {
   return (
     <section id="skills" className="skills" aria-labelledby="skills-heading">
       <div className="wrap">
-        <div className="sec-top reveal" data-route="GET /skills — 200 OK">
+        <div className="sec-top reveal">
           <h2 id="skills-heading">Technologies<br />I <span className="serif">work with</span></h2>
           <span className="index" aria-hidden="true">02</span>
         </div>
