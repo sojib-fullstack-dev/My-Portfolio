@@ -131,8 +131,8 @@ export function Hero() {
             <svg className="orbit-badge" viewBox="0 0 128 128" aria-hidden="true">
               <defs>
                 <linearGradient id="orbitGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#2563eb" />
-                  <stop offset="100%" stopColor="#7c3aed" />
+                  <stop offset="0%" stopColor="#3b82f6" />
+                  <stop offset="100%" stopColor="#8b5cf6" />
                 </linearGradient>
                 <path id="orbitPath" d="M64,64 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"></path>
               </defs>
