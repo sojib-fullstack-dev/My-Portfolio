@@ -127,7 +127,6 @@ export function Hero() {
               <span className="problem-profile-copy">
                 <small>CodeLab &middot; Programming Hero</small>
                 <strong>Problem Solving Profile</strong>
-                <span>See my coding practice &amp; progress</span>
               </span>
               <span className="problem-profile-arrow" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
