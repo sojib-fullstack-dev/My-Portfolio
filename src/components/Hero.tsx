@@ -112,6 +112,29 @@ export function Hero() {
                 Download Resume
               </a>
             </div>
+            <a
+              className="problem-profile"
+              href="https://codelab.programming-hero.com/u/samiulhasansojib"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open Samiul Hasan Sojib's problem solving profile on CodeLab by Programming Hero"
+            >
+              <span className="problem-profile-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14" />
+                </svg>
+              </span>
+              <span className="problem-profile-copy">
+                <small>CodeLab &middot; Programming Hero</small>
+                <strong>Problem Solving Profile</strong>
+                <span>See my coding practice &amp; progress</span>
+              </span>
+              <span className="problem-profile-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M7 17 17 7M9 7h8v8" />
+                </svg>
+              </span>
+            </a>
             <div className="hero-socials">
               <span className="lbl">Find me on</span>
               {heroSocials.map(({ label, href, Icon }) => (
