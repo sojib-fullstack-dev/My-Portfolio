@@ -305,6 +305,8 @@ function ProjectPreview({ project }: { project: Project }) {
 
 export function Projects() {
   const [selectedProject, setSelectedProject] = React.useState<Project | null>(null)
+  const [showAllProjects, setShowAllProjects] = React.useState(false)
+  const visibleProjects = showAllProjects ? projects : projects.slice(0, 3)
   React.useEffect(() => {
     if (!selectedProject) return
     const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setSelectedProject(null) }
@@ -321,7 +323,7 @@ export function Projects() {
         <p className="mt-4 max-w-2xl leading-7 text-black/65">Selected web projects and experiments with live demos and source code.</p>
 
         <div id="projects-grid" className="mt-12 grid gap-8 md:grid-cols-2">
-          {projects.map((project, index) => (
+          {visibleProjects.map((project, index) => (
             <article key={project.name} className="group flex h-full flex-col border-2 border-black bg-white shadow-[8px_8px_0_#000] transition-transform hover:-translate-y-1">
               <ProjectPreview project={project} />
               <div className="flex h-full flex-col p-6">
@@ -343,6 +345,18 @@ export function Projects() {
               </div>
             </article>
           ))}
+        </div>
+
+        <div className="mt-12 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setShowAllProjects((value) => !value)}
+            aria-expanded={showAllProjects}
+            aria-controls="projects-grid"
+            className="inline-flex h-12 items-center justify-center border-2 border-black bg-[#ff5a1f] px-8 text-sm font-black uppercase text-white shadow-[5px_5px_0_#000] transition-transform hover:-translate-y-0.5"
+          >
+            {showAllProjects ? "Show Less" : `See All Projects (${projects.length})`}
+          </button>
         </div>
       </div>
 
