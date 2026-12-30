@@ -58,13 +58,13 @@ export function Hero() {
           <span className="role">Full Stack Developer (MERN)</span>
           <span className="stack">React &middot; Next.js &middot; Node.js &middot; MongoDB</span>
         </div>
-        <h1>
-          <span className="line">Samiul Hasan</span>
-          <span className="line line-2">
-            <span className="sojib">Sojib</span>
-          </span>
-        </h1>
         <div className="hero-grid">
+          <h1 className="hero-name">
+            <span className="line">Samiul Hasan</span>
+            <span className="line line-2">
+              <span className="sojib">Sojib</span>
+            </span>
+          </h1>
           <div className="hero-copy">
             <p className="titles-line" aria-label="Full Stack Developer, MERN Stack Developer, Lead Generation Specialist">
               <span className="titles-code" aria-hidden="true">const titles = [</span>
