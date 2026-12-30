@@ -6,7 +6,7 @@ export default function Error({ error, retry }: { error: unknown; retry: () => v
   return (
     <section aria-labelledby="error-heading">
       <div className="wrap">
-        <div className="sec-top in" data-route="GET / — 500 error">
+        <div className="sec-top in">
           <h2 id="error-heading">Something <span className="serif">went wrong</span></h2>
           <span className="index" aria-hidden="true">500</span>
         </div>
