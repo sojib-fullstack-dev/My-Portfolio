@@ -316,11 +316,11 @@ export function Projects() {
   }, [selectedProject])
 
   return (
-    <section id="projects" className="bg-white px-4 py-20 sm:px-6 lg:px-8" aria-labelledby="projects-heading">
+    <section id="projects" className="bg-white px-4 py-16 sm:px-6 sm:py-24 lg:px-8" aria-labelledby="projects-heading">
       <div className="mx-auto max-w-7xl">
         <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#ff5a1f]">GET /projects — 200 OK · Web Development Projects</p>
         <h2 id="projects-heading" className="mt-3 text-4xl font-black uppercase tracking-tight text-black sm:text-6xl">Featured <span className="font-serif-display font-normal normal-case italic text-[#ff5a1f]">Projects</span></h2>
-        <p className="mt-4 max-w-2xl leading-7 text-black/65">Selected web projects and experiments with live demos and source code.</p>
+        <p className="mt-4 max-w-2xl text-base leading-8 text-black/75">Selected web projects and experiments with live demos and source code.</p>
 
         <div id="projects-grid" className="mt-12 grid gap-8 md:grid-cols-2">
           {visibleProjects.map((project, index) => (
@@ -338,9 +338,9 @@ export function Projects() {
                   ))}
                 </ul>
                 <div className="mt-auto grid grid-cols-3 gap-2 pt-6 max-sm:grid-cols-1">
-                  <a href={project.live} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center justify-center gap-2 bg-[#ff5a1f] px-3 text-sm font-black uppercase text-white shadow-[4px_4px_0_#000]"><ExternalLink className="size-4" aria-hidden="true" />Live Demo</a>
-                  <a href={project.github} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center justify-center gap-2 border-2 border-black px-3 text-sm font-black uppercase text-black hover:bg-black hover:text-white"><GitBranch className="size-4" aria-hidden="true" />GitHub</a>
-                  <button type="button" onClick={() => setSelectedProject(project)} className="inline-flex h-11 items-center justify-center border-2 border-black px-3 text-sm font-black uppercase text-black hover:bg-black hover:text-white">Details</button>
+                  <a href={project.live} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center gap-2 bg-[#ff5a1f] px-3 text-sm font-black uppercase text-white shadow-[4px_4px_0_#000]"><ExternalLink className="size-4" aria-hidden="true" />Live Demo</a>
+                  <a href={project.github} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center gap-2 border-2 border-black px-3 text-sm font-black uppercase text-black hover:bg-black hover:text-white"><GitBranch className="size-4" aria-hidden="true" />GitHub</a>
+                  <button type="button" onClick={() => setSelectedProject(project)} className="inline-flex h-12 items-center justify-center border-2 border-black px-3 text-sm font-black uppercase text-black hover:bg-black hover:text-white">Details</button>
                 </div>
               </div>
             </article>
@@ -353,7 +353,7 @@ export function Projects() {
             onClick={() => setShowAllProjects((value) => !value)}
             aria-expanded={showAllProjects}
             aria-controls="projects-grid"
-            className="inline-flex h-12 items-center justify-center border-2 border-black bg-[#ff5a1f] px-8 text-sm font-black uppercase text-white shadow-[5px_5px_0_#000] transition-transform hover:-translate-y-0.5"
+            className="inline-flex h-14 w-full items-center justify-center border-2 border-black bg-[#ff5a1f] px-10 text-base font-black uppercase text-white shadow-[5px_5px_0_#000] transition-transform hover:-translate-y-0.5 sm:w-auto"
           >
             {showAllProjects ? "Show Less" : `See All Projects (${projects.length})`}
           </button>
@@ -363,7 +363,7 @@ export function Projects() {
       {selectedProject && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4" role="presentation" onMouseDown={(e) => { if (e.target === e.currentTarget) setSelectedProject(null) }}>
           <div role="dialog" aria-modal="true" aria-labelledby="project-modal-title" className="relative max-h-[calc(100vh-2rem)] w-full max-w-2xl overflow-y-auto border-2 border-black bg-white shadow-[10px_10px_0_#ff5a1f]">
-            <button type="button" onClick={() => setSelectedProject(null)} className="absolute right-4 top-4 z-10 inline-flex size-10 items-center justify-center border-2 border-black bg-white text-black hover:bg-black hover:text-white" aria-label="Close project details"><X className="size-5" aria-hidden="true" /></button>
+            <button type="button" onClick={() => setSelectedProject(null)} className="absolute right-4 top-4 z-10 inline-flex size-11 items-center justify-center border-2 border-black bg-white text-black hover:bg-black hover:text-white" aria-label="Close project details"><X className="size-5" aria-hidden="true" /></button>
             <div className="border-b-2 border-black p-6 pr-16 sm:p-7">
               <p className="font-mono text-xs font-bold uppercase tracking-widest text-[#ff5a1f]">Project Details</p>
               <h3 id="project-modal-title" className="mt-2 text-3xl font-black uppercase text-black">{selectedProject.name}</h3>
@@ -386,8 +386,8 @@ export function Projects() {
                 <ul className="mt-2 list-inside list-disc space-y-1 text-sm leading-6 text-black/65 marker:text-[#ff5a1f]">{selectedProject.improvements.map((f) => (<li key={f}>{f}</li>))}</ul>
               </section>
               <section className="grid gap-3 border-t-2 border-black pt-6 sm:grid-cols-2" aria-label="Project links">
-                <a href={selectedProject.live} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center justify-center gap-2 bg-[#ff5a1f] px-4 text-sm font-black uppercase text-white shadow-[4px_4px_0_#000]"><ExternalLink className="size-4" aria-hidden="true" />Live URL</a>
-                <a href={selectedProject.github} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center justify-center gap-2 border-2 border-black px-4 text-sm font-black uppercase text-black hover:bg-black hover:text-white"><GitBranch className="size-4" aria-hidden="true" />GitHub URL</a>
+                <a href={selectedProject.live} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center gap-2 bg-[#ff5a1f] px-4 text-sm font-black uppercase text-white shadow-[4px_4px_0_#000]"><ExternalLink className="size-4" aria-hidden="true" />Live URL</a>
+                <a href={selectedProject.github} target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center justify-center gap-2 border-2 border-black px-4 text-sm font-black uppercase text-black hover:bg-black hover:text-white"><GitBranch className="size-4" aria-hidden="true" />GitHub URL</a>
               </section>
             </div>
           </div>

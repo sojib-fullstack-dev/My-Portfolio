@@ -2,7 +2,7 @@
 import Image from "next/image"
 import { ArrowUpRight, CalendarDays, Clock3, FileText } from "lucide-react"
 import * as React from "react"
-const titles = ["Full-Stack Web Developer","MERN Stack Developer","Lead Generation Specialist"]
+const titles = ["Full Stack Developer","MERN Stack Developer","Next.js Developer"]
 function GitHubIcon({ className }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -94,7 +94,7 @@ export function Hero() {
   const dayLabel = currentTime ? new Intl.DateTimeFormat("en-US", { weekday: "long" }).format(currentTime) : "Loading day"
   const timeLabel = currentTime ? new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", second: "2-digit" }).format(currentTime) : "--:--:--"
   return (
-    <section id="home" className="relative overflow-hidden bg-white px-4 py-14 text-black sm:px-6 sm:py-20 lg:px-8" aria-labelledby="hero-name">
+    <section id="home" className="relative overflow-hidden bg-white px-4 py-14 text-black sm:px-6 sm:py-24 lg:px-8" aria-labelledby="hero-name">
       <div aria-hidden="true" className="pointer-events-none absolute -right-6 top-6 select-none font-mono text-[16rem] font-black leading-none text-black/[0.04]">&lt;/&gt;</div>
       <div className="relative mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1.15fr_0.85fr]">
         <div>
@@ -114,10 +114,10 @@ export function Hero() {
           <div className="mt-6 flex min-h-8 items-center font-mono text-lg font-bold sm:text-2xl">
             <span>{displayedTitle}</span>
             <span className="ml-1 inline-block h-[1em] w-2 animate-pulse bg-[#ff5a1f]" aria-hidden="true" />
-            <span className="sr-only">Full-Stack Web Developer</span>
+            <span className="sr-only">Full Stack Developer</span>
           </div>
-          <p className="mt-6 max-w-xl text-base leading-7 text-black/70 sm:text-lg sm:leading-8">
-            I&apos;m a Full-Stack Web Developer (MERN) focused on building responsive, user-friendly web applications with modern technologies. I also have 2+ years of experience in lead generation and data management.
+          <p className="mt-6 max-w-xl text-base leading-8 text-black/75 sm:text-lg sm:leading-9">
+            I&apos;m a Full Stack Developer working with the MERN stack and Next.js. I build responsive, user-friendly web applications — from clean interfaces to APIs, authentication, and databases.
           </p>
           <div className="mt-7 flex w-fit max-w-full flex-wrap items-center gap-x-4 gap-y-2 border border-black/20 px-3.5 py-2 font-mono text-xs font-semibold text-black/70 sm:text-sm" aria-label={`Current date and time: ${dayLabel}, ${dateLabel}, ${timeLabel}`} role="timer">
             <span className="flex items-center gap-1.5"><CalendarDays className="size-4 text-[#ff5a1f]" aria-hidden="true" />{dayLabel} • {dateLabel}</span>
@@ -126,16 +126,16 @@ export function Hero() {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <div className="flex items-center gap-2" aria-label="Social profiles">
               {socialLinks.map(({ label, href, icon: Icon }) => (
-                <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} profile`} title={label} className="inline-flex size-11 items-center justify-center border-2 border-black bg-white text-black transition-colors hover:bg-black hover:text-white">
+                <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} profile`} title={label} className="inline-flex size-12 items-center justify-center border-2 border-black bg-white text-black transition-colors hover:bg-black hover:text-white">
                   <Icon className="size-[18px]" />
                 </a>
               ))}
             </div>
-            <a href="#projects" className="inline-flex h-11 items-center gap-2 border-2 border-black bg-white px-5 text-sm font-black uppercase text-black shadow-[4px_4px_0_#000] transition-transform hover:-translate-y-0.5">Explore projects<ArrowUpRight className="size-4" aria-hidden="true" /></a>
-            <a href="/assets/Samiul_Hasan_Sojib_Resume.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-2 bg-[#ff5a1f] px-5 text-sm font-black uppercase text-white shadow-[4px_4px_0_#000] transition-transform hover:-translate-y-0.5 sm:px-6"><FileText className="size-4" aria-hidden="true" />Resume</a>
+            <a href="#projects" className="inline-flex h-12 items-center gap-2 border-2 border-black bg-white px-6 text-sm font-black uppercase text-black shadow-[4px_4px_0_#000] transition-transform hover:-translate-y-0.5">Explore projects<ArrowUpRight className="size-4" aria-hidden="true" /></a>
+            <a href="/assets/Samiul_Hasan_Sojib_Resume.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex h-12 items-center gap-2 bg-[#ff5a1f] px-6 text-sm font-black uppercase text-white shadow-[4px_4px_0_#000] transition-transform hover:-translate-y-0.5 sm:px-6"><FileText className="size-4" aria-hidden="true" />Resume</a>
           </div>
           <p className="mt-8 font-mono text-xs font-bold uppercase tracking-widest text-black/50">React / Next.js / Node.js / Express.js / MongoDB</p>
-          <p className="mt-2 max-w-xl text-sm text-black/60">Creating Scalable Web Applications &amp; Meaningful Digital Experiences — From Idea to Launch, Clean Code, Real Results.</p>
+          <p className="mt-2 max-w-xl text-sm leading-6 text-black/70">Creating Scalable Web Applications &amp; Meaningful Digital Experiences — From Idea to Launch, Clean Code, Real Results.</p>
         </div>
         <div className="relative mx-auto w-[86%] max-w-[420px]">
           <div className="relative aspect-[4/5] overflow-hidden rounded-t-[999px] border-2 border-black shadow-[12px_12px_0_#ff5a1f]">

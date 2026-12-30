@@ -54,19 +54,19 @@ export function PortfolioShowcase() {
           {[0,1].map((n)=>(<span key={n} className="pr-2">Frontend ✦ Backend ✦ Database ✦ REST API ✦ Authentication ✦ Deployment ✦&nbsp;</span>))}
         </div>
       </div>
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
         <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#ff5a1f]">GET /showcase — 200 OK · From idea to deployment</p>
-        <h2 id="showcase-heading" className="mt-3 text-4xl font-black uppercase tracking-tight text-black sm:text-5xl">Full-stack craft, <span className="font-serif-display font-normal normal-case italic text-[#ff5a1f]">built with purpose</span></h2>
-        <p className="mt-3 max-w-2xl leading-7 text-black/65">A closer look at how I turn modern web technologies into useful, production-ready experiences.</p>
+        <h2 id="showcase-heading" className="mt-3 text-4xl font-black uppercase tracking-tight text-black sm:text-5xl">Full Stack craft, <span className="font-serif-display font-normal normal-case italic text-[#ff5a1f]">built with purpose</span></h2>
+        <p className="mt-5 max-w-2xl text-base leading-8 text-black/75 sm:text-lg">A closer look at how I turn modern web technologies into useful, production-ready experiences.</p>
         <div className="mt-10 grid border-2 border-black sm:grid-cols-2 lg:grid-cols-3">
           {showcaseCards.map(({ eyebrow, title, text, icon: Icon, stack }) => (
-            <article key={title} className="group border-black p-6 transition-colors hover:bg-black hover:text-white max-lg:odd:border-r-2 max-sm:border-b-2 lg:[&:not(:nth-child(3n))]:border-r-2 lg:[&:nth-child(-n+3)]:border-b-2">
+            <article key={title} className="group border-black p-6 transition-colors sm:p-7 hover:bg-black hover:text-white max-lg:odd:border-r-2 max-sm:border-b-2 lg:[&:not(:nth-child(3n))]:border-r-2 lg:[&:nth-child(-n+3)]:border-b-2">
               <div className="flex items-start justify-between">
                 <Icon className="size-7 text-[#ff5a1f]" aria-hidden="true" />
                 <span className="font-mono text-[11px] font-bold uppercase tracking-widest opacity-50">{eyebrow}</span>
               </div>
               <h3 className="mt-6 text-xl font-black uppercase tracking-tight">{title}</h3>
-              <p className="mt-2 text-sm leading-6 opacity-70">{text}</p>
+              <p className="mt-3 text-sm leading-7 opacity-75">{text}</p>
               <p className="mt-5 border-t border-current/20 pt-3 font-mono text-[11px] font-bold uppercase tracking-wider opacity-60">{stack}</p>
             </article>
           ))}

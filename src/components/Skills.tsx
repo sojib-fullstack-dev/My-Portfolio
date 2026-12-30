@@ -66,34 +66,15 @@ const skillGroups = [
   },
 ]
 
-const leadGenerationSkills = [
-  "B2B Lead Generation",
-  "LinkedIn Prospecting",
-  "Prospect List Building",
-  "Contact List Building",
-  "Email List Building",
-  "Web Research",
-  "Market Research",
-  "Company Research",
-  "Contact Research",
-  "Email Finding",
-  "Lead Qualification",
-  "Data Entry",
-  "Data Management",
-  "Data Mining",
-  "CRM Data Entry",
-  "Microsoft Excel",
-  "Google Sheets",
-]
 
 
 export function Skills() {
   return (
-    <section id="skills" className="bg-black px-4 py-20 text-white sm:px-6 lg:px-8" aria-labelledby="skills-heading">
+    <section id="skills" className="bg-black px-4 py-16 text-white sm:px-6 sm:py-24 lg:px-8" aria-labelledby="skills-heading">
       <div className="mx-auto max-w-7xl">
         <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#ff5a1f]">GET /skills — 200 OK · Technical Skills</p>
         <h2 id="skills-heading" className="mt-3 text-4xl font-black uppercase tracking-tight sm:text-6xl">Technologies <span className="font-serif-display font-normal normal-case italic text-[#ff5a1f]">I Work With</span></h2>
-        <p className="mt-4 max-w-2xl leading-7 text-white/60">A practical toolkit for building modern web applications and supporting reliable data workflows.</p>
+        <p className="mt-5 max-w-2xl text-base leading-8 text-white/75 sm:text-lg">A practical toolkit for building modern web applications — frontend, backend, database, and payments.</p>
         <div className="mt-12 border-t border-white/25">
           {skillGroups.map((group, gi) => {
             const GroupIcon = group.icon
@@ -102,11 +83,11 @@ export function Skills() {
                 <div>
                   <p className="font-mono text-xs font-bold uppercase tracking-widest text-[#ff5a1f]">0{gi + 1}</p>
                   <h3 className="mt-2 flex items-center gap-3 text-3xl font-black uppercase"><GroupIcon className="size-7 text-[#ff5a1f]" aria-hidden="true" />{group.title}</h3>
-                  <p className="mt-2 text-sm text-white/55">{group.description}</p>
+                  <p className="mt-2 text-sm leading-6 text-white/70">{group.description}</p>
                 </div>
                 <ul className="flex flex-wrap gap-2">
                   {group.skills.map(({ name, icon: SkillIcon }) => (
-                    <li key={name} className="inline-flex items-center gap-2 border border-white/30 px-3.5 py-2.5 font-mono text-xs font-bold uppercase transition-colors hover:border-[#ff5a1f] hover:bg-[#ff5a1f] hover:text-white">
+                    <li key={name} className="inline-flex items-center gap-2 border border-white/30 px-4 py-3 font-mono text-xs font-bold uppercase transition-colors hover:border-[#ff5a1f] hover:bg-[#ff5a1f] hover:text-white">
                       <SkillIcon className="size-4" aria-hidden="true" />{name}
                     </li>
                   ))}
@@ -114,23 +95,6 @@ export function Skills() {
               </article>
             )
           })}
-          <details className="group border-b border-white/25 py-8">
-            <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-4 outline-none focus-visible:ring-2 focus-visible:ring-[#ff5a1f] [&::-webkit-details-marker]:hidden">
-              <span>
-                <span className="block font-mono text-xs font-bold uppercase tracking-widest text-[#ff5a1f]">05</span>
-                <span className="mt-2 flex items-center gap-3 text-3xl font-black uppercase"><Network className="size-7 text-[#ff5a1f]" aria-hidden="true" />Lead Generation</span>
-                <span className="mt-2 block text-sm text-white/55">Prospect research, list building &amp; data workflows</span>
-              </span>
-              <span className="border border-white/40 px-4 py-2 font-mono text-xs font-bold uppercase group-open:bg-[#ff5a1f] group-open:text-white">
-                <span className="group-open:hidden">View 17 skills</span><span className="hidden group-open:inline">Hide skills</span>
-              </span>
-            </summary>
-            <ul className="mt-6 flex flex-wrap gap-2" aria-label="Lead generation skills">
-              {leadGenerationSkills.map((skill) => (
-                <li key={skill} className="border border-white/30 px-3.5 py-2.5 font-mono text-xs font-bold uppercase transition-colors hover:border-[#ff5a1f] hover:bg-[#ff5a1f]">{skill}</li>
-              ))}
-            </ul>
-          </details>
         </div>
       </div>
     </section>

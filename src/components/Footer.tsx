@@ -77,14 +77,14 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_auto]">
           <div className="max-w-md">
             <p className="text-3xl font-black uppercase tracking-tight">Samiul Hasan Sojib<span className="text-[#ff5a1f]">.</span></p>
-            <p className="mt-2 font-mono text-xs font-bold uppercase tracking-widest text-white/60">Full-Stack Web Developer | MERN Stack</p>
-            <p className="mt-4 leading-7 text-white/60">Focused on building responsive, user-friendly web applications with modern technologies and 2+ years of experience in lead generation and data management.</p>
+            <p className="mt-2 font-mono text-xs font-bold uppercase tracking-widest text-white/75">Full Stack Developer | MERN Stack &amp; Next.js</p>
+            <p className="mt-4 leading-7 text-white/75">Focused on building responsive, user-friendly web applications with React, Next.js, Node.js, and MongoDB — from idea to launch.</p>
           </div>
           <nav className="grid grid-cols-2 gap-x-12 gap-y-3" aria-label="Social media links">
             {[socialLinks.slice(0, 3), socialLinks.slice(3)].map((column, columnIndex) => (
               <div key={columnIndex} className="flex flex-col gap-3">
                 {column.map(({ label, href, icon: Icon }) => (
-                  <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label} className="inline-flex items-center gap-2.5 font-mono text-xs font-bold uppercase tracking-wider text-white/70 transition-colors hover:text-[#ff5a1f]">
+                  <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label} className="inline-flex min-h-11 items-center gap-2.5 py-2 font-mono text-xs font-bold uppercase tracking-wider text-white/80 transition-colors hover:text-[#ff5a1f]">
                     <Icon className="size-4" /><span>{label === "Twitter / X" ? "X" : label}</span>
                   </a>
                 ))}
@@ -94,7 +94,7 @@ export function Footer() {
         </div>
         <div className="relative mt-12 border-t border-white/20 pt-6 text-center">
           <p className="font-mono text-xs uppercase tracking-wider text-white/50">© {year} Samiul Hasan Sojib. All rights reserved.</p>
-          <button type="button" onClick={scrollToTop} aria-label="Back to top" title="Back to top" className="mx-auto mt-5 inline-flex size-11 items-center justify-center border-2 border-white text-white transition-colors hover:border-[#ff5a1f] hover:bg-[#ff5a1f] sm:absolute sm:right-0 sm:top-6 sm:mt-0"><ArrowUpIcon className="size-4" /></button>
+          <button type="button" onClick={scrollToTop} aria-label="Back to top" title="Back to top" className="mx-auto mt-5 inline-flex size-12 items-center justify-center border-2 border-white text-white transition-colors hover:border-[#ff5a1f] hover:bg-[#ff5a1f] sm:absolute sm:right-0 sm:top-6 sm:mt-0"><ArrowUpIcon className="size-4" /></button>
         </div>
       </div>
     </footer>

@@ -64,14 +64,14 @@ const socialLinks = [
 
 export function Contact() {
   return (
-    <section id="contact" className="border-t-2 border-black bg-[#ff5a1f] px-4 py-20 text-white sm:px-6 lg:px-8" aria-labelledby="contact-heading">
+    <section id="contact" className="border-t-2 border-black bg-[#ff5a1f] px-4 py-16 text-white sm:px-6 sm:py-24 lg:px-8" aria-labelledby="contact-heading">
       <div className="mx-auto max-w-7xl">
         <p className="font-mono text-xs font-bold uppercase tracking-[0.2em]">POST /contact — 201 Created · Contact</p>
         <h2 id="contact-heading" className="mt-3 max-w-4xl text-4xl font-black uppercase leading-[1.02] tracking-tight sm:text-6xl">Let&apos;s Build <span className="font-serif-display font-normal normal-case italic">Something Together</span></h2>
-        <p className="mt-4 max-w-2xl leading-7 text-white/85">Have a project, collaboration, or opportunity in mind? Let&apos;s connect.</p>
+        <p className="mt-4 max-w-2xl text-base leading-8 text-white/95 sm:text-lg">Have a project, collaboration, or opportunity in mind? Let&apos;s connect.</p>
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           {contactItems.map(({ label, value, href, icon: Icon }) => (
-            <a key={label} href={href} aria-label={`${label}: ${value}`} className="group flex items-center gap-4 border-2 border-black bg-white p-5 text-left text-black shadow-[7px_7px_0_#000] transition-transform hover:-translate-y-1">
+            <a key={label} href={href} aria-label={`${label}: ${value}`} className="group flex min-h-[104px] items-center gap-4 border-2 border-black bg-white p-6 text-left text-black shadow-[7px_7px_0_#000] transition-transform hover:-translate-y-1">
               <span className="inline-flex size-12 shrink-0 items-center justify-center bg-black text-white group-hover:bg-[#ff5a1f]"><Icon className="size-5" aria-hidden="true" /></span>
               <span className="min-w-0">
                 <span className="block font-mono text-[11px] font-bold uppercase tracking-widest text-black/50">{label}</span>
