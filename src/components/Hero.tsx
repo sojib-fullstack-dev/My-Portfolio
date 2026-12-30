@@ -1,11 +1,20 @@
 "use client"
 import Image from "next/image"
 import * as React from "react"
-import { socials } from "./icons"
+import { socials, ReactIcon, NextIcon, TypeScriptIcon, NodeIcon, ExpressIcon, MongoIcon, TailwindIcon, RestApiIcon } from "./icons"
 
 const phrases = ["building interfaces", "connecting APIs", "shipping products", "clean code, real results"]
 const titles = ["Full Stack Developer", "MERN Stack Developer", "Lead Generation Specialist"]
-const marquee = ["React", "Next.js", "TypeScript", "Node.js", "Express.js", "MongoDB", "Tailwind CSS", "REST APIs"]
+const marquee = [
+  { name: "React", Icon: ReactIcon, color: "#61dafb" },
+  { name: "Next.js", Icon: NextIcon, color: "#ffffff" },
+  { name: "TypeScript", Icon: TypeScriptIcon, color: "#5b9bd5" },
+  { name: "Node.js", Icon: NodeIcon, color: "#7ac74f" },
+  { name: "Express.js", Icon: ExpressIcon, color: "#d6d6d6" },
+  { name: "MongoDB", Icon: MongoIcon, color: "#47a248" },
+  { name: "Tailwind CSS", Icon: TailwindIcon, color: "#38bdf8" },
+  { name: "REST APIs", Icon: RestApiIcon, color: "#a5b4fc" },
+]
 const stats = [
   { value: "MERN", label: "MongoDB · Express.js · React · Node.js" },
   { value: "Next.js", label: "Full Stack Apps, Frontend to Backend" },
@@ -71,7 +80,7 @@ export function Hero() {
     <div className="hero" id="home">
       <div className="wrap">
         <div className="hero-meta">
-          <span className="role">Full Stack Developer (MERN)</span>
+          <span className="role"><span className="heartbeat-dot" aria-hidden="true"></span>Full Stack Developer (MERN)</span>
           <span className="stack">React &middot; Next.js &middot; Node.js &middot; MongoDB</span>
         </div>
         <div className="hero-grid">
@@ -148,7 +157,12 @@ export function Hero() {
         <div className="marquee-track">
           {[0, 1].map((n) => (
             <div className="marquee-group" key={n}>
-              {marquee.map((m) => (<React.Fragment key={m}><span>{m}</span><b>&#10022;</b></React.Fragment>))}
+              {marquee.map(({ name, Icon, color }) => (
+                <React.Fragment key={name}>
+                  <span className="marquee-item"><i style={{ color }}><Icon /></i>{name}</span>
+                  <b>&#10022;</b>
+                </React.Fragment>
+              ))}
             </div>
           ))}
         </div>

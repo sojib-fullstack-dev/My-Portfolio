@@ -15,3 +15,64 @@ export const socials = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/samiul-hasan-sojib/", Icon: LinkedInIcon },
   { label: "Facebook", href: "https://www.facebook.com/sojib.fullstack.dev", Icon: FacebookIcon },
 ]
+
+/* ---------- marquee tech brand icons (inline SVG, currentColor) ---------- */
+export function ReactIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true">
+      <circle cx="12" cy="12" r="1.9" fill="currentColor" stroke="none" />
+      <ellipse cx="12" cy="12" rx="10" ry="4.1" />
+      <ellipse cx="12" cy="12" rx="10" ry="4.1" transform="rotate(60 12 12)" />
+      <ellipse cx="12" cy="12" rx="10" ry="4.1" transform="rotate(120 12 12)" />
+    </svg>
+  )
+}
+export function NextIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 1.8a10.2 10.2 0 1 0 0 20.4 10.2 10.2 0 0 0 0-20.4Zm3.9 15.9-6-8.1v8.1H7.7V6.3h2.2l6 8.1V6.3h2.2v11.4h-2.2Z" fillRule="evenodd" />
+    </svg>
+  )
+}
+export function TypeScriptIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M2.5 2.5h19v19h-19v-19Zm14.9 12.1c-.3-1.5-1.6-2-3.1-2.5-1-.3-1.8-.6-1.8-1.3 0-.7.6-1.1 1.6-1.1 1 0 1.7.4 2.2 1l1.7-1.4c-.7-1.2-2-2-3.9-2-2.3 0-3.9 1.4-3.9 3.5 0 2.2 1.5 2.9 3.2 3.4 1.1.3 2 .6 2 1.4 0 .8-.7 1.3-1.8 1.3-1.2 0-2.1-.6-2.7-1.5l-1.8 1.3c.9 1.5 2.4 2.5 4.5 2.5 2.4 0 4.2-1.4 4.2-3.6Zm-10.3 4.3V9.4H4.3V7.2h7.9v2.2H9.4v9.5H7.1Z" />
+    </svg>
+  )
+}
+export function NodeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 1.6 21 6.8v10.4l-9 5.2-9-5.2V6.8l9-5.2Zm0 2.3L5 8v8l7 4 7-4V8l-7-4.1Zm-2.6 12.6V7.6h2l4.2 6.2V7.6h2v8.9h-2L11.4 10.3v6.2h-2Z" fillRule="evenodd" />
+    </svg>
+  )
+}
+export function ExpressIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+      <path d="M3 5.5 10.5 18.5M10.5 5.5 3 18.5M14.5 6h6M14.5 12h5M14.5 18h6" />
+    </svg>
+  )
+}
+export function MongoIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.2 1.8c.3 0 .5.2.7.5 1.7 3 4.4 7.6 4.4 11.2 0 3.4-2.2 5.8-4.9 6.2l.4 2.5h-1.7l.3-2.5c-2.7-.4-4.9-2.8-4.9-6.2 0-3.6 2.7-8.2 4.4-11.2.2-.3.4-.5.7-.5Zm0 3.6c-.9 2.4-1.6 5.4-1.7 8.5-.1 2 .3 3.6 1 4.9.4-1.3.6-3 .7-4.9.1-3-.1-6 0-8.5Z" fillRule="evenodd" />
+    </svg>
+  )
+}
+export function TailwindIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 5.2c-1.9 0-3.2.9-3.9 2.8.6-.8 1.4-1.1 2.3-.9 1 .2 1.5 1 2.1 1.9.7 1 1.5 2.2 3.4 2.2 1.9 0 3.2-.9 3.9-2.8-.6.8-1.4 1.1-2.3.9-1-.2-1.5-1-2.1-1.9-.7-1-1.5-2.2-3.4-2.2ZM6.1 11.2c-1.9 0-3.2.9-3.9 2.8.6-.8 1.4-1.1 2.3-.9 1 .2 1.5 1 2.1 1.9.7 1 1.5 2.2 3.4 2.2 1.9 0 3.2-.9 3.9-2.8-.6.8-1.4 1.1-2.3.9-1-.2-1.5-1-2.1-1.9-.7-1-1.5-2.2-3.4-2.2Z" />
+    </svg>
+  )
+}
+export function RestApiIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M8 3v5M16 3v5M5.5 8h13v3.2a6.5 6.5 0 0 1-13 0V8ZM12 17.7V21" />
+    </svg>
+  )
+}
