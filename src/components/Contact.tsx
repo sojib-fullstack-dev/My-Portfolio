@@ -1,5 +1,5 @@
 import { socials } from "./icons"
-const contactSocials = [socials[1], socials[0], socials[2]]
+const contactSocials = [socials[1], socials[0], socials[2], socials[3], socials[4], socials[5]]
 export function Contact() {
   return (
     <section id="contact" className="contact" aria-labelledby="contact-heading">
