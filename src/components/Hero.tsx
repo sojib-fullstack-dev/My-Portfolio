@@ -1,7 +1,7 @@
 "use client"
 import Image from "next/image"
 import * as React from "react"
-import { socials, ReactIcon, NextIcon, TypeScriptIcon, NodeIcon, ExpressIcon, MongoIcon, TailwindIcon, RestApiIcon } from "./icons"
+import { heroSocials, ReactIcon, NextIcon, TypeScriptIcon, NodeIcon, ExpressIcon, MongoIcon, TailwindIcon, RestApiIcon } from "./icons"
 
 const phrases = ["building interfaces", "connecting APIs", "shipping products", "clean code, real results"]
 const titles = ["Full Stack Developer", "MERN Stack Developer", "Lead Generation Specialist"]
@@ -114,7 +114,7 @@ export function Hero() {
             </div>
             <div className="hero-socials">
               <span className="lbl">Find me on</span>
-              {socials.map(({ label, href, Icon }) => (
+              {heroSocials.map(({ label, href, Icon }) => (
                 <a key={label} className="soc-link" href={href} target="_blank" rel="noopener noreferrer"><Icon />{label}</a>
               ))}
             </div>

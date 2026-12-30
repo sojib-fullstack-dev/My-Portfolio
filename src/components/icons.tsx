@@ -16,6 +16,9 @@ export function YouTubeIcon() {
 export function XIcon() {
   return (<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93 6.07-6.93Zm-1.29 19.5h2.04L6.49 3.24H4.3l13.31 17.41Z"/></svg>)
 }
+export function TikTokIcon() {
+  return (<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1Z"/></svg>)
+}
 export function ArrowUpRightIcon() {
   return (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>)
 }
@@ -26,6 +29,17 @@ export const socials = [
   { label: "Instagram", href: "https://www.instagram.com/sojib.fullstack.dev", Icon: InstagramIcon },
   { label: "YouTube", href: "https://www.youtube.com/@Coding_With_Sojib", Icon: YouTubeIcon },
   { label: "X", href: "https://x.com/sojib_fullstack", Icon: XIcon },
+]
+/* Hero keeps the original three; footer shows every account. */
+export const heroSocials = socials.slice(0, 3)
+export const footerSocials = [
+  { ...socials[0], handle: "sojib-fullstack-dev" },
+  { ...socials[1], handle: "samiul-hasan-sojib" },
+  { ...socials[2], handle: "sojib.fullstack.dev" },
+  { ...socials[3], handle: "@sojib.fullstack.dev" },
+  { ...socials[4], handle: "@Coding_With_Sojib" },
+  { ...socials[5], handle: "@sojib_fullstack" },
+  { label: "TikTok", href: "https://www.tiktok.com/@so_j_ib_02", Icon: TikTokIcon, handle: "@so_j_ib_02" },
 ]
 
 /* ---------- marquee tech brand icons (inline SVG, currentColor) ---------- */
