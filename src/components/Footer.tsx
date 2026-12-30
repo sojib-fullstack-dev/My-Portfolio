@@ -13,7 +13,10 @@ export function Footer() {
     <>
       <footer>
         <div className="wrap footer-inner">
-          <a className="footer-name" href="#home">Samiul Hasan <span className="serif">Sojib</span></a>
+          <div className="footer-brand">
+            <a className="footer-name" href="#home">Samiul Hasan <span className="serif">Sojib</span></a>
+            <p className="footer-tagline">Web development, for me, is where logic meets creativity.<br />Every project is a chance to solve a real problem, one thoughtful feature at a time.</p>
+          </div>
           <nav className="footer-links" aria-label="Footer">
             <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a>
             <a href="#projects">Projects</a><a href="#contact">Contact</a>
